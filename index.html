@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà hàng Phú Cường – Ẩm thực đồng quê & Nấu cỗ trọn gói tại Thanh Hóa</title>
+<meta name="description" content="Quán bia Phú Cường – ẩm thực đồng quê, món lạ, cá sông. Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa. Hotline 096.103.5678.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --xanh:#0F2B25; --xanh2:#173d35; --vang:#CDA85F; --vangdam:#9C7A35;
+    --nga:#F7F1E6; --do:#8E2A22; --chu:#2a2a2a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Be Vietnam Pro',sans-serif;color:var(--chu);background:var(--nga);line-height:1.65;padding-bottom:64px}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15;color:var(--xanh)}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--vangdam);font-weight:600;margin-bottom:10px}
+  h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:16px}
+  .lead{max-width:640px;color:#4a4a4a}
+  .divider{width:64px;height:2px;background:var(--vang);margin:18px 0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:var(--xanh);color:var(--nga);border-bottom:1px solid rgba(205,168,95,.35)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .mono{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--vang);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.1rem;color:var(--vang);white-space:nowrap;line-height:1;letter-spacing:-.04em}
+  .mono span{color:#7fc4a8}
+  .brand b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.04em;color:var(--nga)}
+  nav a{color:var(--nga);text-decoration:none;font-size:.92rem;margin-left:22px;opacity:.85}
+  nav a:hover{opacity:1;color:var(--vang)}
+  @media(max-width:760px){nav{display:none}}
+
+  /* hero */
+  .hero{background:radial-gradient(circle at 80% 20%,var(--xanh2),var(--xanh) 60%);color:var(--nga);padding:88px 0 96px;text-align:center}
+  .hero .script{font-family:'Great Vibes',cursive;color:var(--vang);font-size:clamp(1.8rem,5vw,2.6rem)}
+  .hero h1{color:var(--nga);font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:.03em;margin:6px 0 14px}
+  .hero p{max-width:600px;margin:0 auto 30px;opacity:.9}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:600;text-decoration:none;font-size:.98rem}
+  .btn-vang{background:var(--vang);color:var(--xanh)}
+  .btn-vien{border:1.5px solid var(--vang);color:var(--vang)}
+  .btn:hover{filter:brightness(1.08)}
+
+  /* two pillars */
+  .pillars{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  @media(max-width:760px){.pillars{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid #e8dfcc;border-radius:14px;padding:30px}
+  .card h3{font-size:1.7rem;margin-bottom:8px}
+  .card ul{list-style:none;margin-top:14px}
+  .card li{padding:6px 0 6px 22px;position:relative}
+  .card li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--vang)}
+  .card .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--do);border:1px solid var(--do);border-radius:20px;padding:2px 10px;margin-bottom:12px}
+
+  /* nau co */
+  .co{background:var(--xanh);color:var(--nga)}
+  .co h2,.co h3{color:var(--nga)}
+  .co .lead{color:rgba(247,241,230,.85)}
+  .types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}
+  @media(max-width:860px){.types{grid-template-columns:repeat(2,1fr)}}
+  .type{border:1px solid rgba(205,168,95,.4);border-radius:12px;padding:22px 18px;text-align:center}
+  .type .ic{font-size:1.8rem;margin-bottom:6px}
+  .type h3{font-size:1.35rem;color:var(--vang)}
+  .type p{font-size:.88rem;opacity:.85}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  .step{counter-increment:s}
+  .step:before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--vang);color:var(--xanh);font-weight:700;margin-bottom:10px}
+  .step b{display:block;color:var(--vang);margin-bottom:4px}
+  .step span{font-size:.9rem;opacity:.85}
+  .note{margin-top:36px;padding:18px 22px;border-left:3px solid var(--vang);background:rgba(255,255,255,.05);font-size:.95rem}
+
+  /* lien he */
+  .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:30px}
+  @media(max-width:760px){.contact{grid-template-columns:1fr}}
+  .info p{margin-bottom:14px}
+  .info b{color:var(--xanh)}
+  .phones a{display:block;font-size:1.4rem;font-weight:700;color:var(--do);text-decoration:none}
+  .map{border-radius:14px;overflow:hidden;border:1px solid #e8dfcc;min-height:280px}
+  .map iframe{width:100%;height:100%;min-height:280px;border:0}
+
+  footer{background:var(--xanh);color:rgba(247,241,230,.75);text-align:center;padding:28px 20px;font-size:.85rem}
+  footer .script{font-family:'Great Vibes',cursive;color:var(--vang);font-size:1.6rem;display:block;margin-bottom:4px}
+
+  /* thanh goi nhanh tren dien thoai */
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;background:var(--xanh);border-top:1px solid var(--vang)}
+  .callbar a{padding:16px 8px;text-align:center;text-decoration:none;font-weight:700;color:var(--nga)}
+  .callbar a:first-child{background:var(--do)}
+  @media(min-width:761px){.callbar{display:none} body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><div class="mono">P<span>C</span></div><b>PHÚ CƯỜNG</b></a>
+    <nav>
+      <a href="#quan">Quán</a>
+      <a href="#nau-co">Nấu cỗ</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="script">Ẩm thực đồng quê</div>
+    <h1>Nhà hàng Phú Cường</h1>
+    <p>Quán bia với những món quê, món lạ đậm vị Thanh Hóa và dịch vụ nấu cỗ trọn gói tận nhà cho mọi dịp vui, dịp giỗ của gia đình bạn.</p>
+    <div class="btns">
+      <a class="btn btn-vang" href="tel:0961035678">Gọi đặt bàn / đặt cỗ</a>
+      <a class="btn btn-vien" href="#nau-co">Xem dịch vụ nấu cỗ</a>
+    </div>
+  </div>
+</section>
+
+<section id="quan">
+  <div class="wrap">
+    <div class="eyebrow">Hai dịch vụ</div>
+    <h2>Một cái tên, hai cách phục vụ</h2>
+    <div class="divider"></div>
+    <div class="pillars">
+      <div class="card">
+        <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
+        <h3>Quán bia Phú Cường</h3>
+        <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
+        <ul>
+          <li>Món quê, món lạ theo mùa</li>
+          <li>Cá tươi sống tại bể</li>
+          <li>Nhận đặt bàn nhóm, liên hoan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">Nhận cỗ tại nhà</span>
+        <h3>Nấu cỗ trọn gói Phú Cường</h3>
+        <p>Đội bếp nấu tận nơi, lên thực đơn theo ngân sách từng mâm và phong tục từng nhà.</p>
+        <ul>
+          <li>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia</li>
+          <li>Thực đơn theo số mâm và giá mỗi mâm</li>
+          <li>Báo giá rõ ràng trước khi nấu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="co" id="nau-co">
+  <div class="wrap">
+    <div class="eyebrow">Nấu cỗ tại nhà</div>
+    <h2>Cỗ ngon tận nhà, gia chủ an tâm</h2>
+    <p class="lead">Gia chủ chỉ cần báo dịp, số mâm và mức giá mong muốn. Phú Cường lên thực đơn, đi chợ, nấu và lên mâm tại nhà.</p>
+    <div class="types">
+      <div class="type"><div class="ic">💍</div><h3>Cỗ cưới</h3><p>Ăn hỏi, lễ cưới, lại mặt</p></div>
+      <div class="type"><div class="ic">🕯️</div><h3>Cỗ giỗ</h3><p>Giỗ, chạp, lễ tết</p></div>
+      <div class="type"><div class="ic">🎋</div><h3>Mừng thọ</h3><p>Thượng thọ, sinh nhật ông bà</p></div>
+      <div class="type"><div class="ic">🏠</div><h3>Tân gia</h3><p>Vào nhà mới, liên hoan</p></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>Gọi hoặc nhắn Zalo</b><span>Báo dịp, ngày, số mâm, mức giá mỗi mâm.</span></div>
+      <div class="step"><b>Nhận thực đơn</b><span>Phú Cường gửi 2–3 phương án thực đơn kèm báo giá.</span></div>
+      <div class="step"><b>Chốt và đặt cọc</b><span>Gia chủ chọn món, đổi món theo ý, chốt số mâm.</span></div>
+      <div class="step"><b>Nấu tận nhà</b><span>Đội bếp đến nấu, lên mâm đúng giờ.</span></div>
+    </div>
+
+    <div class="note">Giá mỗi mâm tùy thực đơn và số lượng. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để nhận báo giá.</div>
+  </div>
+</section>
+
+<section id="lien-he">
+  <div class="wrap">
+    <div class="eyebrow">Liên hệ</div>
+    <h2>Ghé quán hoặc gọi đặt cỗ</h2>
+    <div class="divider"></div>
+    <div class="contact">
+      <div class="info">
+        <p><b>Địa chỉ</b><br>Đường 68 Ái Sơn, Hạc Thành, gần cầu Nguyệt Viên, Thanh Hóa</p>
+        <p><b>Giờ mở cửa</b><br>9h sáng – 22h đêm, tất cả các ngày</p>
+        <p><b>Hotline / Zalo</b></p>
+        <div class="phones">
+          <a href="tel:0961035678">096.103.5678</a>
+          <a href="tel:0947204542">0947.204.542</a>
+        </div>
+        <p style="margin-top:18px"><b>Theo dõi</b><br>
+          Facebook: Bia Phú Cường – Ẩm Thực Đồng Quê · Dịch vụ nấu cỗ Phú Cường<br>
+          TikTok: <a href="https://www.tiktok.com/@biaphucuong" target="_blank" rel="noopener">@biaphucuong</a>
+        </p>
+        <div class="btns" style="justify-content:flex-start;margin-top:8px">
+          <a class="btn btn-vang" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a class="btn btn-vien" style="color:var(--vangdam);border-color:var(--vangdam)" href="https://www.google.com/maps/search/?api=1&query=Đường+68+Ái+Sơn+Hạc+Thành+Thanh+Hóa" target="_blank" rel="noopener">Chỉ đường</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Đường+68+Ái+Sơn,+Hạc+Thành,+Thanh+Hóa&output=embed"
+          title="Bản đồ Nhà hàng Phú Cường"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="script">Phú Cường</span>
+  Nhà hàng Phú Cường · Ẩm thực đồng quê · Nấu cỗ trọn gói<br>
+  Đường 68 Ái Sơn, Hạc Thành, Thanh Hóa
+</footer>
+
+<div class="callbar">
+  <a href="tel:0961035678">📞 Gọi ngay</a>
+  <a href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+</div>
+
+</body>
+</html>
