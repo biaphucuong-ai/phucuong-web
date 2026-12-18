@@ -40,7 +40,7 @@
   @media(max-width:760px){nav{display:none}}
 
   /* hero */
-  .hero{background:radial-gradient(circle at 80% 20%,var(--xanh2),var(--xanh) 60%);color:var(--nga);padding:88px 0 96px;text-align:center}
+  .hero{background:linear-gradient(rgba(15,43,37,.86),rgba(15,43,37,.93)),url(images/anh/mam-co.jpg) center/cover;color:var(--nga);padding:88px 0 96px;text-align:center}
   .hero .script{font-family:'Great Vibes',cursive;color:var(--vang);font-size:clamp(1.8rem,5vw,2.6rem)}
   .hero h1{color:var(--nga);font-size:clamp(2.6rem,8vw,4.6rem);letter-spacing:.03em;margin:6px 0 14px}
   .hero p{max-width:600px;margin:0 auto 30px;opacity:.9}
@@ -90,6 +90,16 @@
   .menu li{padding:3px 0;border-bottom:1px dashed #eee5d3}
   .menu li:last-child{border-bottom:0}
 
+
+  /* hinh anh */
+  .anh{background:#fff}
+  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+  @media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+  .gallery figure{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:#eee}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:.82rem;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+  .card .ph{width:calc(100% + 60px);margin:-30px -30px 18px;height:220px;object-fit:cover;display:block;border-radius:14px 14px 0 0;object-position:center 15%}
+
   /* lien he */
   .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:30px}
   @media(max-width:760px){.contact{grid-template-columns:1fr}}
@@ -118,6 +128,7 @@
       <a href="#quan">Quán</a>
       <a href="#nau-co">Nấu cỗ</a>
       <a href="#thuc-don">Thực đơn</a>
+      <a href="#hinh-anh">Hình ảnh</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
   </div>
@@ -143,6 +154,7 @@
     <div class="divider"></div>
     <div class="pillars">
       <div class="card">
+        <img class="ph" src="images/anh/quan-bia.jpg" alt="Quán bia Phú Cường" loading="lazy">
         <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
         <h3>Quán bia Phú Cường</h3>
         <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
@@ -153,6 +165,7 @@
         </ul>
       </div>
       <div class="card">
+        <img class="ph" src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường nấu cỗ" loading="lazy">
         <span class="tag">Nhận cỗ tại nhà</span>
         <h3>Nấu cỗ trọn gói Phú Cường</h3>
         <p>Đội bếp nấu tận nơi, lên thực đơn theo ngân sách từng mâm và phong tục từng nhà.</p>
@@ -210,6 +223,28 @@
       <div class="menu"><div class="so">Thực đơn số 12</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad rau sốt mè rang</li><li>Gà trống cương rút xương</li><li>Tôm chiên tổ yến</li><li>Mực ống hấp hành gừng</li><li>Ốc hương hấp sả</li><li>Trâu cháy tỏi bản gang</li><li>Cá lăng om măng cay</li><li>Củ quả luộc + muối vừng</li><li>Bánh răng bừa</li><li>Xôi trắng ruốc</li></ol></div>
     </div>
     <div class="btns" style="margin-top:32px"><a class="btn btn-vang" href="tel:0961035678">Gọi đặt cỗ: 096.103.5678</a></div>
+  </div>
+</section>
+
+<section id="hinh-anh" class="anh">
+  <div class="wrap">
+    <div class="eyebrow">Hình ảnh thực tế</div>
+    <h2>Món thật, cỗ thật</h2>
+    <div class="divider"></div>
+    <div class="gallery">
+      <figure><img src="images/anh/tom-chien-hoang-bao.jpg" alt="Tôm chiên hoàng bào" loading="lazy"><figcaption>Tôm chiên hoàng bào</figcaption></figure>
+      <figure><img src="images/anh/oc-huong-trang-tri.jpg" alt="Ốc hương, tỉa hoa trang trí" loading="lazy"><figcaption>Ốc hương, tỉa hoa trang trí</figcaption></figure>
+      <figure><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" loading="lazy"><figcaption>Mâm cỗ Phú Cường</figcaption></figure>
+      <figure><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" loading="lazy"><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
+      <figure><img src="images/anh/oc-huong-hap-sa.jpg" alt="Ốc hương hấp sả" loading="lazy"><figcaption>Ốc hương hấp sả</figcaption></figure>
+      <figure><img src="images/anh/nuong-than-hoa.jpg" alt="Nướng than hoa tại chỗ" loading="lazy"><figcaption>Nướng than hoa tại chỗ</figcaption></figure>
+      <figure><img src="images/anh/mon-dong-que.jpg" alt="Món đồng quê tại quán" loading="lazy"><figcaption>Món đồng quê tại quán</figcaption></figure>
+      <figure><img src="images/anh/mon-nhau-1.jpg" alt="Đĩa món nhắm đầy đặn" loading="lazy"><figcaption>Đĩa món nhắm đầy đặn</figcaption></figure>
+      <figure><img src="images/anh/mon-nhau-2.jpg" alt="Món trộn rau rừng" loading="lazy"><figcaption>Món trộn rau rừng</figcaption></figure>
+      <figure><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" loading="lazy"><figcaption>Tiệc cưới lưu động</figcaption></figure>
+      <figure><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" loading="lazy"><figcaption>Đội bếp Phú Cường</figcaption></figure>
+      <figure><img src="images/anh/quan-bia.jpg" alt="Quán bia Phú Cường" loading="lazy"><figcaption>Quán bia Phú Cường</figcaption></figure>
+    </div>
   </div>
 </section>
 
