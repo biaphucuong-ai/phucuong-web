@@ -78,6 +78,18 @@
   .step span{font-size:.9rem;opacity:.85}
   .note{margin-top:36px;padding:18px 22px;border-left:3px solid var(--vang);background:rgba(255,255,255,.05);font-size:.95rem}
 
+
+  /* thuc don */
+  .menus{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:28px}
+  .menu{background:#fff;border:1px solid #e8dfcc;border-top:3px solid var(--vang);border-radius:12px;padding:22px 22px 18px}
+  .menu .so{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:var(--xanh)}
+  .menu .gia{color:var(--do);font-weight:700;font-size:1.1rem;margin:2px 0 12px}
+  .menu .gia small{font-weight:500;color:#777;font-size:.85rem}
+  .menu .gia.lh{color:var(--vangdam);font-size:.95rem}
+  .menu ol{padding-left:22px;font-size:.93rem}
+  .menu li{padding:3px 0;border-bottom:1px dashed #eee5d3}
+  .menu li:last-child{border-bottom:0}
+
   /* lien he */
   .contact{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:30px}
   @media(max-width:760px){.contact{grid-template-columns:1fr}}
@@ -105,6 +117,7 @@
     <nav>
       <a href="#quan">Quán</a>
       <a href="#nau-co">Nấu cỗ</a>
+      <a href="#thuc-don">Thực đơn</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
   </div>
@@ -172,7 +185,31 @@
       <div class="step"><b>Nấu tận nhà</b><span>Đội bếp đến nấu, lên mâm đúng giờ.</span></div>
     </div>
 
-    <div class="note">Giá mỗi mâm tùy thực đơn và số lượng. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để nhận báo giá.</div>
+    <div class="note">Xem <a href="#thuc-don"><b>12 thực đơn mẫu</b></a> bên dưới. Giá mỗi mâm tùy thực đơn và số lượng. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để nhận báo giá.</div>
+  </div>
+</section>
+
+<section id="thuc-don">
+  <div class="wrap">
+    <div class="eyebrow">Thực đơn mâm cỗ</div>
+    <h2>12 thực đơn mẫu</h2>
+    <div class="divider"></div>
+    <p class="lead">Giá tính theo mâm. Gia chủ có thể đổi món trong thực đơn theo ý, Phú Cường báo lại giá sau khi đổi.</p>
+    <div class="menus">
+      <div class="menu"><div class="so">Thực đơn số 1</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái (5 lạng)</li><li>Bò sốt vang + bánh bao</li><li>Lươn cuộn thịt om chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 2</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp hành gừng</li><li>Bò hầm lagu + bánh bao</li><li>Bê xào măng trúc</li><li>Lươn cuộn thịt om chuối đậu</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 3</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp Thái (5 lạng)</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Lươn cuộn thịt om chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 4</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực chiên xù</li><li>Bò sốt vang + bánh bao</li><li>Cá lăng om măng/chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 5</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà luộc</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù (5 lạng)</li><li>Bò sốt cam + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 6</div><div class="gia">1.150.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù</li><li>Bò sốt cam + bánh mì</li><li>Bê nhúng + rau</li><li>Nem hải sản chiên</li><li>Cá tầm chiên muối Hồng Kông</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Canh chua mọc</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 7</div><div class="gia">1.200.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp</li><li>Bò hầm + bánh mì</li><li>Bê tơ nhúng mẻ</li><li>Nem hải sản chiên</li><li>Cá lăng chiên riềng (5 lạng)</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 8</div><div class="gia">1.250.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái</li><li>Ốc hương hấp</li><li>Bò sốt vang + bánh bao</li><li>Nem hải sản chiên</li><li>Cá lăng om măng/chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Quýt</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 9</div><div class="gia">1.250.000 đ<small> / mâm</small></div><ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm hấp</li><li>Mực chiên xù</li><li>Ốc hương hấp Thái</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 10</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực lá hấp Thái</li><li>Ốc hương hấp sả</li><li>Bò sốt vang + bánh bao</li><li>Cá tầm om chuối đậu</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Tráng miệng</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 11</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Nộm rau má</li><li>Gà ri hấp lá chanh</li><li>Mực ống chiên giòn</li><li>Tôm hấp sả</li><li>Bò sốt tiêu đen + bánh bao</li><li>Bê tơ nhúng mẻ</li><li>Ốc hương hấp sả</li><li>Bánh bột lọc</li><li>Xôi sen dừa</li><li>Tráng miệng</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 12</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad rau sốt mè rang</li><li>Gà trống cương rút xương</li><li>Tôm chiên tổ yến</li><li>Mực ống hấp hành gừng</li><li>Ốc hương hấp sả</li><li>Trâu cháy tỏi bản gang</li><li>Cá lăng om măng cay</li><li>Củ quả luộc + muối vừng</li><li>Bánh răng bừa</li><li>Xôi trắng ruốc</li></ol></div>
+    </div>
+    <div class="btns" style="margin-top:32px"><a class="btn btn-vang" href="tel:0961035678">Gọi đặt cỗ: 096.103.5678</a></div>
   </div>
 </section>
 
