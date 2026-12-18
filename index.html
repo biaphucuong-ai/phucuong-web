@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhà hàng Phú Cường – Ẩm thực đồng quê & Nấu cỗ trọn gói tại Thanh Hóa</title>
-<meta name="description" content="Quán bia Phú Cường – ẩm thực đồng quê, món lạ, cá sông. Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa. Hotline 096.103.5678.">
+<title>Nấu cỗ trọn gói tận nhà Phú Cường – Cỗ cưới, cỗ giỗ tại Thanh Hóa</title>
+<meta name="description" content="Nấu cỗ tại nhà trọn gói Phú Cường: cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa, 12 thực đơn mẫu từ 1.100.000đ/mâm. Kèm quán bia ẩm thực đồng quê. Hotline 096.103.5678.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <meta name="theme-color" content="#0F2B25">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Nhà hàng Phú Cường">
 <meta property="og:url" content="https://biaphucuong-ai.github.io/phucuong-web/">
-<meta property="og:title" content="Nhà hàng Phú Cường – Ẩm thực đồng quê & Nấu cỗ trọn gói tại Thanh Hóa">
-<meta property="og:description" content="Quán bia đồng quê, món lạ, cá sông. Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Hotline 096.103.5678.">
+<meta property="og:title" content="Nấu cỗ trọn gói tận nhà Phú Cường – Cỗ cưới, cỗ giỗ tại Thanh Hóa">
+<meta property="og:description" content="Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia. 12 thực đơn mẫu, báo giá rõ ràng. Quán bia đồng quê mở 9h–22h. Hotline 096.103.5678.">
 <meta property="og:image" content="https://biaphucuong-ai.github.io/phucuong-web/images/anh-chia-se.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -77,6 +77,8 @@
   .btn-vang{background:var(--vang);color:var(--xanh)}
   .btn-vien{border:1.5px solid var(--vang);color:var(--vang)}
   .btn:hover{filter:brightness(1.08)}
+  .hero p.hero-quan{margin:26px auto 0;font-size:.92rem;opacity:.8}
+  .hero-quan a{color:var(--vang)}
 
   /* two pillars */
   .pillars{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
@@ -86,6 +88,9 @@
   .card ul{list-style:none;margin-top:14px}
   .card li{padding:6px 0 6px 22px;position:relative}
   .card li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--vang)}
+  .quan-card{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:8px}
+  .card.quan-card .ph{width:100%;height:100%;min-height:260px;margin:0;border-radius:10px}
+  @media(max-width:760px){.quan-card{grid-template-columns:1fr;gap:18px}.card.quan-card .ph{height:220px;min-height:0}}
   .card .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--do);border:1px solid var(--do);border-radius:20px;padding:2px 10px;margin-bottom:12px}
 
   /* nau co */
@@ -154,9 +159,9 @@
     <a class="brand" href="#top"><img class="logo-sm" src="images/logo-pc-nen-toi.png" alt="Logo Phú Cường"><b>PHÚ CƯỜNG</b></a>
     <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu-chinh"><span></span></button>
     <nav id="menu-chinh">
-      <a href="#quan">Quán</a>
       <a href="#nau-co">Nấu cỗ</a>
-      <a href="#thuc-don">Thực đơn</a>
+      <a href="#thuc-don">Thực đơn cỗ</a>
+      <a href="#quan">Quán bia</a>
       <a href="#hinh-anh">Hình ảnh</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
@@ -166,45 +171,14 @@
 <section class="hero" id="top">
   <div class="wrap">
     <img class="logo-lg" src="images/logo-pc-nen-toi.png" alt="Logo Nhà hàng Phú Cường">
-    <div class="script">Ẩm thực đồng quê</div>
-    <h1>Nhà hàng Phú Cường</h1>
-    <p>Quán bia với những món quê, món lạ đậm vị Thanh Hóa và dịch vụ nấu cỗ trọn gói tận nhà cho mọi dịp vui, dịp giỗ của gia đình bạn.</p>
+    <div class="script">Trọn gói tận nhà</div>
+    <h1>Nấu cỗ Phú Cường</h1>
+    <p>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Đội bếp Phú Cường đi chợ, nấu và lên mâm tận nhà, thực đơn theo ngân sách từng mâm, báo giá rõ ràng trước khi nấu.</p>
     <div class="btns">
-      <a class="btn btn-vang" href="tel:0961035678">Gọi đặt bàn / đặt cỗ</a>
-      <a class="btn btn-vien" href="#nau-co">Xem dịch vụ nấu cỗ</a>
+      <a class="btn btn-vang" href="tel:0961035678">📞 Gọi đặt cỗ: 096.103.5678</a>
+      <a class="btn btn-vien" href="#thuc-don">Xem 12 thực đơn cỗ</a>
     </div>
-  </div>
-</section>
-
-<section id="quan">
-  <div class="wrap">
-    <div class="eyebrow">Hai dịch vụ</div>
-    <h2>Một cái tên, hai cách phục vụ</h2>
-    <div class="divider"></div>
-    <div class="pillars">
-      <div class="card">
-        <img class="ph" src="images/anh/mat-tien-dem.jpg" alt="Mặt tiền quán bia Phú Cường buổi tối" loading="lazy">
-        <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
-        <h3>Quán bia Phú Cường</h3>
-        <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
-        <ul>
-          <li>Món quê, món lạ theo mùa</li>
-          <li>Cá tươi sống tại bể</li>
-          <li>Nhận đặt bàn nhóm, liên hoan</li>
-        </ul>
-      </div>
-      <div class="card">
-        <img class="ph" src="images/anh/dau-bep-goi-ca.jpg" alt="Đầu bếp Phú Cường bày gỏi cá" loading="lazy" style="object-position:center 30%">
-        <span class="tag">Nhận cỗ tại nhà</span>
-        <h3>Nấu cỗ trọn gói Phú Cường</h3>
-        <p>Đội bếp nấu tận nơi, lên thực đơn theo ngân sách từng mâm và phong tục từng nhà.</p>
-        <ul>
-          <li>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia</li>
-          <li>Thực đơn theo số mâm và giá mỗi mâm</li>
-          <li>Báo giá rõ ràng trước khi nấu</li>
-        </ul>
-      </div>
-    </div>
+    <p class="hero-quan">Quán bia ẩm thực đồng quê mở 9h – 22h hằng ngày · <a href="#quan">Xem quán</a></p>
   </div>
 </section>
 
@@ -255,30 +229,51 @@
   </div>
 </section>
 
+<section id="quan">
+  <div class="wrap">
+    <div class="eyebrow">Quán bia Phú Cường</div>
+    <h2>Ghé quán, nhâm nhi món quê</h2>
+    <div class="divider"></div>
+    <div class="card quan-card">
+      <img class="ph" src="images/anh/mat-tien-dem.jpg" alt="Mặt tiền quán bia Phú Cường buổi tối" loading="lazy">
+      <div>
+        <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
+        <h3>Bia Phú Cường – Ẩm thực đồng quê</h3>
+        <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
+        <ul>
+          <li>Món quê, món lạ theo mùa</li>
+          <li>Cá tươi sống tại bể</li>
+          <li>Nhận đặt bàn nhóm, liên hoan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="hinh-anh" class="anh">
   <div class="wrap">
     <div class="eyebrow">Hình ảnh thực tế</div>
     <h2>Món thật, cỗ thật</h2>
     <div class="divider"></div>
     <div class="gallery">
-      <figure><img src="images/anh/mam-hai-san.jpg" alt="Mâm hải sản tươi sống" loading="lazy"><figcaption>Mâm hải sản tươi sống</figcaption></figure>
+      <figure><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" loading="lazy"><figcaption>Mâm cỗ Phú Cường</figcaption></figure>
+      <figure><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" loading="lazy"><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
+      <figure><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" loading="lazy"><figcaption>Cỗ chở tận nhà</figcaption></figure>
+      <figure><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" loading="lazy"><figcaption>Tiệc cưới lưu động</figcaption></figure>
+      <figure><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" loading="lazy"><figcaption>Đội bếp Phú Cường</figcaption></figure>
       <figure><img src="images/anh/goi-tom.jpg" alt="Gỏi tôm tỉa hoa" loading="lazy"><figcaption>Gỏi tôm tỉa hoa</figcaption></figure>
+      <figure><img src="images/anh/mam-hai-san.jpg" alt="Mâm hải sản tươi sống" loading="lazy"><figcaption>Mâm hải sản tươi sống</figcaption></figure>
       <figure><img src="images/anh/mam-la-chuoi.jpg" alt="Mâm nhắm đồng quê lá chuối" loading="lazy"><figcaption>Mâm nhắm đồng quê lá chuối</figcaption></figure>
       <figure><img src="images/anh/lau-dong-que.jpg" alt="Lẩu đồng quê" loading="lazy"><figcaption>Lẩu đồng quê</figcaption></figure>
       <figure><img src="images/anh/nom-ga.jpg" alt="Nộm trộn rau thơm" loading="lazy"><figcaption>Nộm trộn rau thơm</figcaption></figure>
       <figure><img src="images/anh/dau-bep-goi-ca.jpg" alt="Đầu bếp bày gỏi cá" loading="lazy"><figcaption>Đầu bếp bày gỏi cá</figcaption></figure>
-      <figure><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" loading="lazy"><figcaption>Cỗ chở tận nhà</figcaption></figure>
       <figure><img src="images/anh/mat-tien-dem.jpg" alt="Quán Phú Cường buổi tối" loading="lazy"><figcaption>Quán Phú Cường buổi tối</figcaption></figure>
       <figure><img src="images/anh/tom-chien-hoang-bao.jpg" alt="Tôm chiên hoàng bào" loading="lazy"><figcaption>Tôm chiên hoàng bào</figcaption></figure>
       <figure><img src="images/anh/oc-huong-trang-tri.jpg" alt="Ốc hương, tỉa hoa trang trí" loading="lazy"><figcaption>Ốc hương, tỉa hoa trang trí</figcaption></figure>
-      <figure><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" loading="lazy"><figcaption>Mâm cỗ Phú Cường</figcaption></figure>
-      <figure><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" loading="lazy"><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
       <figure><img src="images/anh/oc-huong-hap-sa.jpg" alt="Ốc hương hấp sả" loading="lazy"><figcaption>Ốc hương hấp sả</figcaption></figure>
       <figure><img src="images/anh/nuong-than-hoa.jpg" alt="Nướng than hoa tại chỗ" loading="lazy"><figcaption>Nướng than hoa tại chỗ</figcaption></figure>
       <figure><img src="images/anh/mon-dong-que.jpg" alt="Món đồng quê tại quán" loading="lazy"><figcaption>Món đồng quê tại quán</figcaption></figure>
       <figure><img src="images/anh/mon-nhau-2.jpg" alt="Món trộn rau rừng" loading="lazy"><figcaption>Món trộn rau rừng</figcaption></figure>
-      <figure><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" loading="lazy"><figcaption>Tiệc cưới lưu động</figcaption></figure>
-      <figure><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" loading="lazy"><figcaption>Đội bếp Phú Cường</figcaption></figure>
     </div>
   </div>
 </section>
@@ -286,7 +281,7 @@
 <section id="lien-he">
   <div class="wrap">
     <div class="eyebrow">Liên hệ</div>
-    <h2>Ghé quán hoặc gọi đặt cỗ</h2>
+    <h2>Gọi đặt cỗ hoặc ghé quán</h2>
     <div class="divider"></div>
     <div class="contact">
       <div class="info">
@@ -322,7 +317,7 @@
 </footer>
 
 <div class="callbar">
-  <a href="tel:0961035678">📞 Gọi ngay</a>
+  <a href="tel:0961035678">📞 Gọi đặt cỗ</a>
   <a href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
 </div>
 
