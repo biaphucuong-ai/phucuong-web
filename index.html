@@ -37,7 +37,21 @@
   .brand b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.04em;color:var(--nga)}
   nav a{color:var(--nga);text-decoration:none;font-size:.92rem;margin-left:22px;opacity:.85}
   nav a:hover{opacity:1;color:var(--vang)}
-  @media(max-width:760px){nav{display:none}}
+  .menu-btn{display:none;background:none;border:1px solid rgba(205,168,95,.55);border-radius:8px;width:44px;height:44px;padding:0;cursor:pointer;color:var(--vang)}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:currentColor;margin:0 auto;position:relative;transition:transform .2s,background .2s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-7px}
+  .menu-btn span::after{top:7px}
+  header.mo .menu-btn span{background:transparent}
+  header.mo .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
+  header.mo .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
+  section[id]{scroll-margin-top:64px}
+  @media(max-width:760px){
+    .menu-btn{display:block}
+    nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--xanh);border-bottom:1px solid rgba(205,168,95,.35);box-shadow:0 10px 20px rgba(0,0,0,.25)}
+    header.mo nav{display:block}
+    nav a{display:block;margin:0;padding:15px 24px;font-size:1.05rem;opacity:1;border-top:1px solid rgba(247,241,230,.08)}
+  }
 
   /* hero */
   .hero{background:linear-gradient(rgba(15,43,37,.86),rgba(15,43,37,.93)),url(images/anh/mam-co.jpg) center/cover;color:var(--nga);padding:88px 0 96px;text-align:center}
@@ -124,7 +138,8 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img class="logo-sm" src="images/logo-pc-nen-toi.png" alt="Logo Phú Cường"><b>PHÚ CƯỜNG</b></a>
-    <nav>
+    <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu-chinh"><span></span></button>
+    <nav id="menu-chinh">
       <a href="#quan">Quán</a>
       <a href="#nau-co">Nấu cỗ</a>
       <a href="#thuc-don">Thực đơn</a>
@@ -291,5 +306,19 @@
   <a href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
 </div>
 
+<script>
+(function(){
+  var h=document.querySelector('header'),b=h.querySelector('.menu-btn');
+  function dong(){h.classList.remove('mo');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Mở menu');}
+  b.addEventListener('click',function(){
+    var mo=h.classList.toggle('mo');
+    b.setAttribute('aria-expanded',mo?'true':'false');
+    b.setAttribute('aria-label',mo?'Đóng menu':'Mở menu');
+  });
+  h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',dong);});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))dong();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dong();});
+})();
+</script>
 </body>
 </html>
