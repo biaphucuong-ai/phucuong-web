@@ -49,7 +49,8 @@
   .logo-sm{width:46px;height:46px}
   .logo-lg{width:150px;height:150px;display:block;margin:0 auto 4px}
   .brand b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.04em;color:var(--nga)}
-  nav a{color:var(--nga);text-decoration:none;font-size:.92rem;margin-left:22px;opacity:.85}
+  nav a{color:var(--nga);text-decoration:none;font-size:.92rem;margin-left:22px;opacity:.85;white-space:nowrap}
+  @media(min-width:761px) and (max-width:980px){nav a{margin-left:14px;font-size:.85rem}}
   nav a:hover{opacity:1;color:var(--vang)}
   .menu-btn{display:none;background:none;border:1px solid rgba(205,168,95,.55);border-radius:8px;width:44px;height:44px;padding:0;cursor:pointer;color:var(--vang)}
   .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:currentColor;margin:0 auto;position:relative;transition:transform .2s,background .2s}
@@ -59,7 +60,7 @@
   header.mo .menu-btn span{background:transparent}
   header.mo .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
   header.mo .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
-  section[id]{scroll-margin-top:64px}
+  section[id],#thuc-don-quan{scroll-margin-top:72px}
   @media(max-width:760px){
     .menu-btn{display:block}
     nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--xanh);border-bottom:1px solid rgba(205,168,95,.35);box-shadow:0 10px 20px rgba(0,0,0,.25)}
@@ -187,6 +188,7 @@
       <a href="#nau-co">Nấu cỗ</a>
       <a href="#thuc-don">Thực đơn cỗ</a>
       <a href="#quan">Quán bia</a>
+      <a href="#thuc-don-quan">Thực đơn quán bia</a>
       <a href="#hinh-anh">Hình ảnh</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
@@ -273,7 +275,7 @@
         </ul>
       </div>
     </div>
-    <div class="mq-dau mq-dong">
+    <div class="mq-dau mq-dong" id="thuc-don-quan">
       <h3>Thực đơn mùa đông <span class="moi">Mới</span></h3>
       <p>Lẩu nóng, nướng tại bàn, món nhâm nhi ngày rét. Món nướng tại bàn giá theo ngày, gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để hỏi giá và đặt bàn.</p>
     </div>
