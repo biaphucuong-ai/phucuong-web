@@ -39,6 +39,8 @@
   .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
   section{padding:60px 0}
   section[id],#thuc-don-quan{scroll-margin-top:64px}
+  .tim,.td,.td-ds{scroll-margin-top:84px}
+  .mq-luoi[hidden],.td[hidden]{display:none}
   .lead{max-width:56ch;color:var(--mo);font-size:1.03rem;text-wrap:pretty}
   .ic{width:20px;height:20px;flex:none}
   .moi{font:700 .7rem 'Be Vietnam Pro',sans-serif;color:#fff;background:var(--do);border-radius:4px;padding:3px 7px;vertical-align:middle}
@@ -58,7 +60,7 @@
   .brand img{width:46px;height:46px}
   .brand b{font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:.03em;white-space:nowrap}
   nav a{text-decoration:none;font-size:.94rem;margin-right:22px;white-space:nowrap}
-  nav a:hover{color:var(--vang)}
+  nav a:hover,nav a[aria-current]{color:var(--vang)}
   .goi-dau{display:none}
   .menu-btn,.nut-nhac{width:46px;height:46px;border:0;border-radius:8px;background:none;color:var(--vang);cursor:pointer;padding:0;flex:none}
   .nut-nhac{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 .68rem/1.2 'Be Vietnam Pro',sans-serif}
@@ -81,27 +83,37 @@
 
   /* mở đầu */
   .hero{background:var(--xanh);color:var(--nga);padding:0;display:grid}
-  .hero-anh{height:min(37vh,400px);min-height:230px;overflow:hidden}
-  .hero-anh img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-  .hero-chu{padding:22px 20px 36px}
-  .script{font-family:'Great Vibes',cursive;color:var(--vang);font-size:2rem;line-height:1.2}
-  .hero h1{color:var(--nga);font-size:clamp(2.75rem,12.4vw,3.6rem);margin:0 0 12px;line-height:1.02}
+  .hero-anh{display:grid;grid-template:1fr 1fr/2fr 1fr;gap:3px;height:clamp(210px,34vh,360px);overflow:hidden}
+  .hero-anh img{width:100%;height:100%;min-height:0;object-fit:cover}
+  .hero-anh img:first-child{grid-row:span 2;object-position:50% 72%}
+  .hero-anh img:nth-child(2){object-position:50% 42%}
+  .hero-anh img:nth-child(3){object-position:50% 78%}
+  .hero-chu{padding:16px 20px 20px}
+  .script{font-family:'Great Vibes',cursive;color:var(--vang);font-size:1.9rem;line-height:1.2}
+  .hero h1{color:var(--nga);font-size:clamp(2.2rem,10.4vw,3.6rem);margin:2px 0 8px;line-height:1.05}
   .hero p{max-width:46ch}
-  .hero .btns{margin-top:20px}
-  .hero-quan{margin-top:20px;font-size:.92rem;color:rgba(247,241,230,.8)}
-  .hero-quan a{color:var(--vang);display:inline-block;padding:4px 0}
+  .goi-hero{display:none}
+
+  /* lối đi nhanh */
+  .loi-di{background:var(--xanh);color:var(--nga);padding-bottom:22px}
+  .loi-di .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .loi-di a{display:flex;align-items:center;gap:11px;min-height:62px;padding:8px 12px;border:1px solid rgba(205,168,95,.5);border-radius:8px;text-decoration:none;line-height:1.3;font-size:.82rem;color:rgba(247,241,230,.8)}
+  .loi-di .ic{width:26px;height:26px;color:var(--vang)}
+  .loi-di b{display:block;color:var(--nga);font-size:.98rem;font-weight:600}
+  .loi-di a:hover{background:var(--xanh2)}
 
   /* nấu cỗ */
-  .co-anh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:26px 0 8px}
+  .co-anh{display:grid;grid-template-columns:1fr 1fr;gap:16px 8px;margin-top:28px}
+  .co-anh .to{grid-column:span 2}
+  .co-anh .to .khung{aspect-ratio:3/2}
   figure img{width:100%;height:100%;object-fit:cover}
   figure .khung{display:block;overflow:hidden;border-radius:6px}
   figcaption{font-size:.86rem;color:var(--mo);padding-top:7px;line-height:1.4}
-  .co-anh .khung{aspect-ratio:3/4}
-  .co-anh .bep{display:none}
+  .co-anh .khung{aspect-ratio:1}
   .dip{list-style:none;margin-top:24px;border-top:1px solid var(--ke)}
   .dip li{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--ke)}
-  .dip b{font:700 1.45rem/1.2 'Cormorant Garamond',serif;color:var(--xanh);width:112px;flex:none}
-  .dip span{color:var(--mo)}
+  .dip b{font:700 1.45rem/1.2 'Cormorant Garamond',serif;color:var(--xanh);width:98px;flex:none}
+  .dip span{color:var(--mo);font-size:.96rem}
   .buoc-dau{font-size:1.9rem;margin:48px 0 6px}
   .steps{list-style:none;counter-reset:s}
   .steps li{counter-increment:s;position:relative;padding:14px 0 14px 54px}
@@ -111,8 +123,15 @@
 
   /* 13 thực đơn cỗ */
   #thuc-don{background:#fff}
-  .mon-anh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0}
-  .mon-anh .khung{aspect-ratio:1}
+  .loc{margin:24px 0 18px}
+  .loc p:first-child{font-weight:600;color:var(--xanh);margin-bottom:10px}
+  .loc-nut{display:flex;flex-wrap:wrap;gap:8px}
+  .loc-nut button{min-height:44px;padding:6px 14px;border:1px solid var(--ke);border-radius:8px;background:#fff;color:var(--xanh);font:500 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
+  .loc-nut button:hover{border-color:var(--vangdam)}
+  .loc-nut button[aria-pressed=true]{background:var(--xanh);border-color:var(--xanh);color:var(--nga);font-weight:600}
+  .loc-kq{margin-top:12px;color:var(--mo)}
+  .loc-kq:empty{margin:0}
+  .td-mam li.trung{color:var(--do);font-weight:600}
   .td-ds{border-top:1px solid var(--ke)}
   .td{border-bottom:1px solid var(--ke)}
   .td summary{display:flex;align-items:center;gap:14px;padding:12px 0;min-height:68px;cursor:pointer;list-style:none}
@@ -142,6 +161,28 @@
   .quan-chu li{padding:9px 0;border-top:1px solid rgba(205,168,95,.35)}
   .gio{color:var(--vang);font-weight:600;margin-bottom:14px}
 
+  /* tìm món */
+  .tim{margin-top:22px;max-width:620px}
+  .tim[hidden],.loc[hidden],.tim-kq[hidden]{display:none}
+  .tim label{display:block;font-weight:600;color:var(--xanh);margin-bottom:8px}
+  .tim-o{display:flex;align-items:center;gap:10px;height:56px;padding:0 8px 0 16px;background:#fff;border:1.5px solid var(--xanh);border-radius:8px}
+  .tim-o:focus-within{outline:3px solid var(--vang);outline-offset:2px}
+  .tim-o .ic{color:var(--vangdam)}
+  .tim-o input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--chu);font:400 1.06rem 'Be Vietnam Pro',sans-serif;-webkit-appearance:none;appearance:none}
+  .tim-o input::-webkit-search-cancel-button{display:none}
+  .tim-o input::placeholder{color:#75807a}
+  .tim-xoa{min-height:44px;padding:0 12px;border:0;background:none;color:var(--do);font:600 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
+  .tim-chu{margin-top:8px;color:var(--mo);font-size:.93rem}
+  .tim-kq{margin-top:18px;max-width:760px}
+  .tim-kq ul{list-style:none;border-top:2px solid var(--vang)}
+  .tim-kq li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--ke)}
+  .tim-kq li>b{color:var(--do);white-space:nowrap}
+  .tim-kq li>b.hoi{color:var(--mo);font-weight:500}
+  .tim-kq small{display:block;color:var(--mo);font-size:.86rem}
+  .tim-kq h3{font-size:1.6rem;margin:28px 0 10px}
+  .tim-co{display:flex;flex-wrap:wrap;gap:8px}
+  .tim-co a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;background:var(--xanh);color:var(--nga);text-decoration:none;font-weight:500}
+
   /* thực đơn quán */
   .mq-chip{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
   .mq-chip a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--ke);border-radius:8px;background:#fff;color:var(--xanh);text-decoration:none;font-size:.95rem;font-weight:500;white-space:nowrap}
@@ -169,15 +210,14 @@
   .gallery .khung{display:block;aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--nga)}
   .gallery img{width:100%;height:100%;object-fit:cover}
   .gallery .ten{display:block;padding-top:7px}
-  .gallery a:nth-child(5n+1){grid-column:span 2}
-  .gallery a:nth-child(5n+1) .khung{aspect-ratio:4/3}
-  .gallery a:nth-child(5n+1) img{object-position:50% 62%}
+  .gallery .lon{grid-column:span 2}
+  .gallery .lon .khung{aspect-ratio:4/3}
   .gallery.gon a:nth-child(n+6){display:none}
   .xem-het{margin:26px auto 0;background:none;color:var(--xanh);font-family:inherit;cursor:pointer;display:none}
   .gallery.gon+.xem-het{display:flex}
   dialog{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(8,20,17,.96);color:var(--nga)}
   dialog[open]{display:grid;grid-template-rows:1fr auto}
-  dialog img{width:100%;height:100%;min-height:0;object-fit:contain;padding:12px}
+  dialog img{width:100%;height:100%;min-height:0;object-fit:scale-down;padding:12px}
   .xa-duoi{display:flex;align-items:center;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
   .xa-duoi p{flex:1;text-align:center;font-size:.98rem}
   .xa-duoi button{min-width:62px;min-height:48px;border:1px solid rgba(205,168,95,.6);border-radius:8px;background:none;color:var(--nga);font:600 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
@@ -195,7 +235,7 @@
   .map{border-radius:8px;overflow:hidden;background:#e9e0cd}
   .map iframe{display:block;width:100%;height:100%;min-height:320px;border:0}
 
-  footer{background:var(--xanh);color:rgba(247,241,230,.8);text-align:center;padding:40px 20px;font-size:.92rem}
+  footer{background:var(--xanh);color:rgba(247,241,230,.8);text-align:center;text-wrap:balance;padding:40px 20px;font-size:.92rem}
   footer img{width:110px;height:110px;margin:0 auto 6px}
 
   /* thanh gọi nhanh trên điện thoại */
@@ -203,21 +243,18 @@
   .callbar a{display:flex;align-items:center;justify-content:center;gap:9px;height:60px;text-decoration:none;font-weight:700;font-size:1.05rem;color:var(--xanh)}
   .callbar a:first-child{background:var(--do);color:#fff}
 
-  @media(max-width:1019px){.hero .goi-hero{display:none}}
   @media(max-width:359px){.brand b{font-size:1.15rem}.brand img{width:38px;height:38px}}
 
   @media(min-width:760px){
-    .gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
-    .gallery a:nth-child(5n+1){grid-column:auto}
-    .gallery a:nth-child(5n+1) .khung{aspect-ratio:1}
-    .gallery a:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
-    .gallery a:first-child .khung{flex:1;aspect-ratio:auto;min-height:0;position:relative}
-    .gallery a:first-child img{position:absolute;inset:0}
+    .gallery{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:22px 14px}
+    .gallery .lon{grid-row:span 2;display:flex;flex-direction:column}
+    .gallery a.lon:nth-child(6){grid-column:3/5}
+    .gallery .lon .khung{flex:1;aspect-ratio:auto;min-height:0;position:relative}
+    .gallery .lon img{position:absolute;inset:0}
     .gallery.gon a:nth-child(n+6){display:none}
     .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
     .steps li{padding:62px 0 0}
     .steps li::before{top:0;font-size:3.4rem}
-    .co-anh .khung{aspect-ratio:4/5}
     .btn:not(.xem-het):not(.mq-tiep){min-height:52px}
   }
 
@@ -228,21 +265,23 @@
     header .wrap{height:72px;gap:4px}
     section[id],#thuc-don-quan{scroll-margin-top:72px}
     .goi-dau{display:inline-flex;min-height:44px!important;padding:6px 18px;margin-left:8px}
-    .hero{grid-template-columns:1fr 1fr;padding:0;min-height:min(720px,calc(100vh - 72px))}
-    .hero-anh{order:2;height:auto;position:relative}
-    .hero-anh img{position:absolute;inset:0;object-position:50% 60%}
-    .hero-chu{align-self:center;justify-self:end;width:100%;max-width:580px;padding:56px 56px 56px 20px}
-    .hero h1{font-size:clamp(4.2rem,6.2vw,5.6rem);margin-bottom:20px}
-    .script{font-size:2.7rem}
+    .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);height:min(620px,calc(100vh - 190px));min-height:470px}
+    .hero-anh{order:2;height:auto;min-height:0;gap:4px}
+    .hero-anh img:first-child{object-position:50% 60%}
+    .hero-chu{align-self:center;padding:32px 28px 32px max(20px,calc((100vw - 1120px)/2))}
+    .hero h1{font-size:clamp(3.4rem,5.2vw,5rem);margin:4px 0 16px}
+    .script{font-size:2.6rem}
     .hero p{font-size:1.1rem}
-    .hero .btns{margin-top:30px}
-    .hero .hero-quan{font-size:.98rem;margin-top:30px}
+    .goi-hero{display:flex;margin-top:28px}
+    .goi-hero .btn{padding:10px 18px}
+    .loi-di{padding:22px 0}
+    .loi-di .wrap{grid-template-columns:repeat(4,1fr);gap:14px}
+    .loi-di a{min-height:74px;padding:12px 18px;font-size:.92rem;gap:14px}
+    .loi-di b{font-size:1.08rem}
     .co-luoi{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
     .co-anh{margin:0;gap:14px}
     .buoc-dau{font-size:2.3rem;margin:76px 0 24px}
-    .td-dau{display:grid;grid-template-columns:1fr 440px;gap:72px;align-items:end;margin-bottom:44px}
-    .mon-anh{margin:0;gap:14px}
-    .mon-anh .khung{aspect-ratio:4/3}
+    .loc{margin:28px 0 26px}
     /* danh sách bên trái, thực đơn đang chọn bên phải */
     .td-ds{position:relative;padding-right:calc(50% + 24px);min-height:660px}
     .td summary{min-height:0;padding:9px 14px 9px 6px}
@@ -257,7 +296,7 @@
     .td-mam .btns{margin-top:28px}
     .quan{grid-template-columns:1.25fr 1fr}
     .quan-chu{align-self:center;max-width:540px;padding:72px 20px 72px 64px}
-    .mq-luoi{display:grid;grid-template-columns:230px 1fr;gap:64px;margin-top:36px}
+    .mq-luoi:not([hidden]){display:grid;grid-template-columns:230px 1fr;gap:64px;margin-top:36px}
     .mq-chip{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;align-self:start;position:sticky;top:96px}
     .mq-chip a{border-color:transparent;background:none;min-height:42px}
     .menu-quan.mot{grid-template-columns:1fr}
@@ -291,18 +330,26 @@
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-anh"><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường: gà, tôm, mực, ốc hương, bò sốt" width="840" height="1000" fetchpriority="high"></div>
+  <div class="hero-anh"><img src="images/net/tom-chien-hoang-bao-800.webp" srcset="images/net/tom-chien-hoang-bao-480.webp 480w, images/net/tom-chien-hoang-bao-800.webp 800w, images/net/tom-chien-hoang-bao-1200.webp 1200w, images/net/tom-chien-hoang-bao-1680.webp 1680w" sizes="(min-width:1020px) 50vw, 67vw" alt="Tôm chiên hoàng bào" width="2400" height="2400" fetchpriority="high"><img src="images/net/oc-huong-trang-tri-800.webp" srcset="images/net/oc-huong-trang-tri-480.webp 480w, images/net/oc-huong-trang-tri-800.webp 800w, images/net/oc-huong-trang-tri-1200.webp 1200w, images/net/oc-huong-trang-tri-1680.webp 1680w" sizes="(min-width:1020px) 19vw, 33vw" alt="Ốc hương, tỉa hoa trang trí" width="2800" height="2800" ><img src="images/net/mam-co-840.webp" srcset="images/net/mam-co-480.webp 480w, images/net/mam-co-840.webp 840w" sizes="(min-width:1020px) 19vw, 33vw" alt="Mâm cỗ Phú Cường" width="840" height="1000" ></div>
   <div class="hero-chu">
     <div class="script">Trọn gói tận nhà</div>
     <h1>Nấu cỗ Phú Cường</h1>
     <p>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Đội bếp đi chợ, nấu và lên mâm tận nhà, báo giá rõ ràng trước khi nấu.</p>
-    <div class="btns">
-      <a class="btn btn-vang" href="#thuc-don">Xem 13 thực đơn cỗ</a>
-      <a class="btn btn-vien goi-hero" href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>096.103.5678</a>
+    <div class="btns goi-hero">
+      <a class="btn btn-vang" href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Gọi đặt cỗ 096.103.5678</a>
+      <a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Nhắn Zalo</a>
     </div>
-    <p class="hero-quan">Quán bia đồng quê mở 9h – 22h hằng ngày. <a href="#quan">Xem quán</a></p>
   </div>
 </section>
+
+<div class="loi-di" role="navigation" aria-label="Lối đi nhanh">
+  <div class="wrap">
+    <a href="#thuc-don"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 20.500h8" stroke-linecap="round"/><path d="M9 7.500c0-2 2-2 2-4M14 7.500c0-2 2-2 2-4" stroke-linecap="round"/></svg><span><b>Thực đơn cỗ</b>13 mẫu để chọn</span></a>
+    <a href="#thuc-don-quan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v12H5zM16 11h3a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 19 17h-3M9 12v4M12 12v4M5 8a2.500 2.500 0 0 1 2-4 3.500 3.500 0 0 1 6-.5A2.700 2.700 0 0 1 16 8" stroke-linecap="round"/></svg><span><b>Món quán bia</b>144 món, có giá</span></a>
+    <a href="#thuc-don-quan" class="mo-tim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg><span><b>Tìm món</b>Gõ tên là ra</span></a>
+    <a href="#lien-he"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><b>Chỉ đường</b>Mở 9h – 22h</span></a>
+  </div>
+</div>
 
 <section id="nau-co">
   <div class="wrap">
@@ -318,8 +365,9 @@
         </ul>
       </div>
       <div class="co-anh">
-        <figure><span class="khung"><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" width="750" height="1000" loading="lazy"></span><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
-        <figure><span class="khung"><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" width="1050" height="1400" loading="lazy"></span><figcaption>Cỗ chở tận nhà</figcaption></figure>
+        <figure class="to"><span class="khung"><img src="images/net/ban-co-800.webp" srcset="images/net/ban-co-480.webp 480w, images/net/ban-co-800.webp 800w, images/net/ban-co-1200.webp 1200w, images/net/ban-co-1680.webp 1680w" sizes="(min-width:1160px) 580px, 100vw" alt="Bàn cỗ bày sẵn trước giờ khách vào" width="4990" height="3141" loading="lazy" decoding="async"></span><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
+        <figure><span class="khung"><img src="images/net/xe-cho-co-800.webp" srcset="images/net/xe-cho-co-480.webp 480w, images/net/xe-cho-co-800.webp 800w, images/net/xe-cho-co-1200.webp 1200w, images/net/xe-cho-co-1512.webp 1512w" sizes="(min-width:1160px) 285px, 50vw" alt="Cỗ chở tận nhà" width="1512" height="2016" loading="lazy" decoding="async"></span><figcaption>Cỗ chở tận nhà</figcaption></figure>
+        <figure><span class="khung"><img src="images/net/tiec-cuoi-luu-dong-563.webp" srcset="images/net/tiec-cuoi-luu-dong-480.webp 480w, images/net/tiec-cuoi-luu-dong-563.webp 563w" sizes="(min-width:1160px) 285px, 50vw" alt="Tiệc cưới lưu động" width="563" height="1000" loading="lazy" decoding="async"></span><figcaption>Tiệc cưới lưu động</figcaption></figure>
       </div>
     </div>
     <h3 class="buoc-dau">Đặt cỗ qua 4 bước</h3>
@@ -334,15 +382,20 @@
 
 <section id="thuc-don">
   <div class="wrap">
-    <div class="td-dau">
-      <div>
-        <h2>13 thực đơn cỗ mẫu</h2>
-        <p class="lead">Giá tính theo mâm, tùy thực đơn và số lượng. Gia chủ có thể đổi món theo ý, Phú Cường báo lại giá sau khi đổi.</p>
+    <h2>13 thực đơn cỗ mẫu</h2>
+    <p class="lead">Giá tính theo mâm, tùy thực đơn và số lượng. Gia chủ có thể đổi món theo ý, Phú Cường báo lại giá sau khi đổi.</p>
+    <div class="loc" hidden>
+      <p id="loc-ten">Gia chủ muốn mâm có món nào?</p>
+      <div class="loc-nut" role="group" aria-labelledby="loc-ten">
+        <button type="button" aria-pressed="true" data-mon="">Xem cả 13</button>
+        <button type="button" aria-pressed="false" data-mon="ốc hương">Ốc hương</button>
+        <button type="button" aria-pressed="false" data-mon="lươn">Lươn</button>
+        <button type="button" aria-pressed="false" data-mon="cá lăng">Cá lăng</button>
+        <button type="button" aria-pressed="false" data-mon="cá tầm">Cá tầm</button>
+        <button type="button" aria-pressed="false" data-mon="bê ">Bê</button>
+        <button type="button" aria-pressed="false" data-mon="nem hải sản">Nem hải sản</button>
       </div>
-      <div class="mon-anh">
-        <figure><span class="khung"><img src="images/anh/tom-chien-hoang-bao.jpg" alt="Tôm chiên hoàng bào" width="750" height="1000" loading="lazy"></span><figcaption>Tôm chiên hoàng bào, có trong thực đơn 4 và 10</figcaption></figure>
-        <figure><span class="khung"><img src="images/anh/oc-huong-hap-sa.jpg" alt="Ốc hương hấp sả" width="750" height="1000" loading="lazy"></span><figcaption>Ốc hương hấp sả, có trong thực đơn 10 đến 13</figcaption></figure>
-      </div>
+      <p class="loc-kq" aria-live="polite"></p>
     </div>
     <div class="td-ds">
       <details class="td" name="thuc-don-co" open>
@@ -467,7 +520,7 @@
 </section>
 
 <section class="quan" id="quan">
-  <div class="quan-anh"><img src="images/anh/mat-tien-dem.jpg" alt="Mặt tiền quán bia Phú Cường buổi tối" width="1400" height="1050" loading="lazy"></div>
+  <div class="quan-anh"><img src="images/net/mat-tien-dem-800.webp" srcset="images/net/mat-tien-dem-480.webp 480w, images/net/mat-tien-dem-800.webp 800w, images/net/mat-tien-dem-1200.webp 1200w, images/net/mat-tien-dem-1680.webp 1680w" sizes="(min-width:1020px) 64vw, 100vw" alt="Mặt tiền quán bia Phú Cường buổi tối" width="2048" height="1536" loading="lazy" decoding="async"></div>
   <div class="quan-chu">
     <h2>Ghé quán, nhâm nhi món quê</h2>
     <p class="gio">Mở cửa 9h – 22h hằng ngày</p>
@@ -479,7 +532,7 @@
     </ul>
     <div class="btns">
       <a class="btn btn-vang" href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Gọi đặt bàn</a>
-      <a class="btn btn-vien" href="#thuc-don-quan">Xem thực đơn quán</a>
+      <a class="btn btn-vien" href="#thuc-don-quan">Xem thực đơn</a>
     </div>
   </div>
 </section>
@@ -488,6 +541,12 @@
   <div class="wrap">
     <h2>Thực đơn quán bia</h2>
     <p class="lead">Giá tính bằng nghìn đồng: 150k là 150.000 đồng. Giá có thể thay đổi theo mùa.</p>
+    <form class="tim" id="tim-mon" role="search" hidden>
+      <label for="o-tim">Tìm món</label>
+      <div class="tim-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg><input id="o-tim" type="search" placeholder="Ví dụ: ca lang, oc huong" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="tim-xoa" hidden>Xóa</button></div>
+      <p class="tim-chu" aria-live="polite">Gõ không dấu cũng tìm được.</p>
+    </form>
+    <div class="tim-kq" hidden></div>
     <div class="mq-luoi">
     <div class="mq-chip" role="navigation" aria-label="Chủ đề thực đơn quán">
       <a href="#mq-lau">Lẩu</a>
@@ -761,24 +820,24 @@
     <h2>Món thật, cỗ thật</h2>
     <p class="lead">Bấm vào ảnh để xem to.</p>
     <div class="gallery">
-      <a href="images/anh/mam-la-chuoi.jpg"><span class="khung"><img src="images/anh/mam-la-chuoi.jpg" alt="Mâm nhắm đồng quê lá chuối" width="1280" height="960" loading="lazy"></span><span class="ten">Mâm nhắm đồng quê lá chuối</span></a>
-      <a href="images/anh/goi-tom.jpg"><span class="khung"><img src="images/anh/goi-tom.jpg" alt="Gỏi tôm tỉa hoa" width="1050" height="1400" loading="lazy"></span><span class="ten">Gỏi tôm tỉa hoa</span></a>
-      <a href="images/anh/mam-hai-san.jpg"><span class="khung"><img src="images/anh/mam-hai-san.jpg" alt="Mâm hải sản tươi sống" width="1050" height="1400" loading="lazy"></span><span class="ten">Mâm hải sản tươi sống</span></a>
-      <a href="images/anh/tiec-cuoi-luu-dong.jpg"><span class="khung"><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" width="563" height="1000" loading="lazy"></span><span class="ten">Tiệc cưới lưu động</span></a>
-      <a href="images/anh/nuong-than-hoa.jpg"><span class="khung"><img src="images/anh/nuong-than-hoa.jpg" alt="Nướng than hoa tại chỗ" width="563" height="1000" loading="lazy"></span><span class="ten">Nướng than hoa tại chỗ</span></a>
-      <a href="images/anh/lau-dong-que.jpg"><span class="khung"><img src="images/anh/lau-dong-que.jpg" alt="Lẩu đồng quê" width="1280" height="960" loading="lazy"></span><span class="ten">Lẩu đồng quê</span></a>
-      <a href="images/anh/tom-chien-hoang-bao.jpg"><span class="khung"><img src="images/anh/tom-chien-hoang-bao.jpg" alt="Tôm chiên hoàng bào" width="750" height="1000" loading="lazy"></span><span class="ten">Tôm chiên hoàng bào</span></a>
-      <a href="images/anh/oc-huong-hap-sa.jpg"><span class="khung"><img src="images/anh/oc-huong-hap-sa.jpg" alt="Ốc hương hấp sả" width="750" height="1000" loading="lazy"></span><span class="ten">Ốc hương hấp sả</span></a>
-      <a href="images/anh/doi-bep.jpg"><span class="khung"><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" width="563" height="1000" loading="lazy"></span><span class="ten">Đội bếp Phú Cường</span></a>
-      <a href="images/anh/dau-bep-goi-ca.jpg"><span class="khung"><img src="images/anh/dau-bep-goi-ca.jpg" alt="Đầu bếp bày gỏi cá" width="1050" height="1400" loading="lazy"></span><span class="ten">Đầu bếp bày gỏi cá</span></a>
-      <a href="images/anh/nom-ga.jpg"><span class="khung"><img src="images/anh/nom-ga.jpg" alt="Dê tái chanh" width="1280" height="960" loading="lazy"></span><span class="ten">Dê tái chanh</span></a>
-      <a href="images/anh/ban-co.jpg"><span class="khung"><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" width="750" height="1000" loading="lazy"></span><span class="ten">Bàn cỗ bày sẵn trước giờ khách vào</span></a>
-      <a href="images/anh/xe-cho-co.jpg"><span class="khung"><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" width="1050" height="1400" loading="lazy"></span><span class="ten">Cỗ chở tận nhà</span></a>
-      <a href="images/anh/oc-huong-trang-tri.jpg"><span class="khung"><img src="images/anh/oc-huong-trang-tri.jpg" alt="Ốc hương, tỉa hoa trang trí" width="750" height="1000" loading="lazy"></span><span class="ten">Ốc hương, tỉa hoa trang trí</span></a>
-      <a href="images/anh/mon-dong-que.jpg"><span class="khung"><img src="images/anh/mon-dong-que.jpg" alt="Chim câu xào bánh đa" width="750" height="1000" loading="lazy"></span><span class="ten">Chim câu xào bánh đa</span></a>
-      <a href="images/anh/mam-co.jpg"><span class="khung"><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" width="840" height="1000" loading="lazy"></span><span class="ten">Mâm cỗ Phú Cường</span></a>
-      <a href="images/anh/mat-tien-dem.jpg"><span class="khung"><img src="images/anh/mat-tien-dem.jpg" alt="Quán Phú Cường buổi tối" width="1400" height="1050" loading="lazy"></span><span class="ten">Quán Phú Cường buổi tối</span></a>
-      <a href="images/anh/mon-nhau-2.jpg"><span class="khung"><img src="images/anh/mon-nhau-2.jpg" alt="Mèo bóp nộm" width="563" height="1000" loading="lazy"></span><span class="ten">Mèo bóp nộm</span></a>
+      <a class=lon href="images/net/mam-la-chuoi-1280.webp"><span class="khung"><img src="images/net/mam-la-chuoi-800.webp" srcset="images/net/mam-la-chuoi-480.webp 480w, images/net/mam-la-chuoi-800.webp 800w, images/net/mam-la-chuoi-1200.webp 1200w, images/net/mam-la-chuoi-1280.webp 1280w" sizes="(min-width:1160px) 573px, (min-width:760px) 60vw, 100vw" alt="Mâm nhắm đồng quê lá chuối" width="1280" height="960" loading="lazy" decoding="async"></span><span class="ten">Mâm nhắm đồng quê lá chuối</span></a>
+      <a href="images/net/goi-tom-1512.webp"><span class="khung"><img src="images/net/goi-tom-800.webp" srcset="images/net/goi-tom-480.webp 480w, images/net/goi-tom-800.webp 800w, images/net/goi-tom-1200.webp 1200w, images/net/goi-tom-1512.webp 1512w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Gỏi tôm tỉa hoa" width="1512" height="2016" loading="lazy" decoding="async"></span><span class="ten">Gỏi tôm tỉa hoa</span></a>
+      <a href="images/net/mam-hai-san-1512.webp"><span class="khung"><img src="images/net/mam-hai-san-800.webp" srcset="images/net/mam-hai-san-480.webp 480w, images/net/mam-hai-san-800.webp 800w, images/net/mam-hai-san-1200.webp 1200w, images/net/mam-hai-san-1512.webp 1512w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Mâm hải sản tươi sống" width="1512" height="2016" loading="lazy" decoding="async"></span><span class="ten">Mâm hải sản tươi sống</span></a>
+      <a href="images/net/nom-ga-1280.webp"><span class="khung"><img src="images/net/nom-ga-800.webp" srcset="images/net/nom-ga-480.webp 480w, images/net/nom-ga-800.webp 800w, images/net/nom-ga-1200.webp 1200w, images/net/nom-ga-1280.webp 1280w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Dê tái chanh" width="1280" height="960" loading="lazy" decoding="async"></span><span class="ten">Dê tái chanh</span></a>
+      <a href="images/net/nuong-than-hoa-563.webp"><span class="khung"><img src="images/net/nuong-than-hoa-563.webp" srcset="images/net/nuong-than-hoa-480.webp 480w, images/net/nuong-than-hoa-563.webp 563w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Nướng than hoa tại chỗ" width="563" height="1000" loading="lazy" decoding="async"></span><span class="ten">Nướng than hoa tại chỗ</span></a>
+      <a class=lon href="images/net/lau-dong-que-1160.webp"><span class="khung"><img src="images/net/lau-dong-que-800.webp" srcset="images/net/lau-dong-que-480.webp 480w, images/net/lau-dong-que-800.webp 800w, images/net/lau-dong-que-1160.webp 1160w" sizes="(min-width:1160px) 573px, (min-width:760px) 60vw, 100vw" alt="Lẩu đồng quê" width="1160" height="870" loading="lazy" decoding="async"></span><span class="ten">Lẩu đồng quê</span></a>
+      <a href="images/net/tom-chien-hoang-bao-1680.webp"><span class="khung"><img src="images/net/tom-chien-hoang-bao-800.webp" srcset="images/net/tom-chien-hoang-bao-480.webp 480w, images/net/tom-chien-hoang-bao-800.webp 800w, images/net/tom-chien-hoang-bao-1200.webp 1200w, images/net/tom-chien-hoang-bao-1680.webp 1680w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Tôm chiên hoàng bào" width="2400" height="2400" loading="lazy" decoding="async"></span><span class="ten">Tôm chiên hoàng bào</span></a>
+      <a href="images/net/oc-huong-hap-sa-750.webp"><span class="khung"><img src="images/net/oc-huong-hap-sa-750.webp" srcset="images/net/oc-huong-hap-sa-480.webp 480w, images/net/oc-huong-hap-sa-750.webp 750w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Ốc hương hấp sả" width="750" height="1000" loading="lazy" decoding="async"></span><span class="ten">Ốc hương hấp sả</span></a>
+      <a href="images/net/doi-bep-563.webp"><span class="khung"><img src="images/net/doi-bep-563.webp" srcset="images/net/doi-bep-480.webp 480w, images/net/doi-bep-563.webp 563w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Đội bếp Phú Cường" width="563" height="1000" loading="lazy" decoding="async"></span><span class="ten">Đội bếp Phú Cường</span></a>
+      <a href="images/net/dau-bep-goi-ca-1512.webp"><span class="khung"><img src="images/net/dau-bep-goi-ca-800.webp" srcset="images/net/dau-bep-goi-ca-480.webp 480w, images/net/dau-bep-goi-ca-800.webp 800w, images/net/dau-bep-goi-ca-1200.webp 1200w, images/net/dau-bep-goi-ca-1512.webp 1512w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Đầu bếp bày gỏi cá" width="1512" height="2016" loading="lazy" decoding="async"></span><span class="ten">Đầu bếp bày gỏi cá</span></a>
+      <a href="images/net/tiec-cuoi-luu-dong-563.webp"><span class="khung"><img src="images/net/tiec-cuoi-luu-dong-563.webp" srcset="images/net/tiec-cuoi-luu-dong-480.webp 480w, images/net/tiec-cuoi-luu-dong-563.webp 563w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Tiệc cưới lưu động" width="563" height="1000" loading="lazy" decoding="async"></span><span class="ten">Tiệc cưới lưu động</span></a>
+      <a href="images/net/ban-co-1680.webp"><span class="khung"><img src="images/net/ban-co-800.webp" srcset="images/net/ban-co-480.webp 480w, images/net/ban-co-800.webp 800w, images/net/ban-co-1200.webp 1200w, images/net/ban-co-1680.webp 1680w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Bàn cỗ bày sẵn trước giờ khách vào" width="4990" height="3141" loading="lazy" decoding="async"></span><span class="ten">Bàn cỗ bày sẵn trước giờ khách vào</span></a>
+      <a href="images/net/xe-cho-co-1512.webp"><span class="khung"><img src="images/net/xe-cho-co-800.webp" srcset="images/net/xe-cho-co-480.webp 480w, images/net/xe-cho-co-800.webp 800w, images/net/xe-cho-co-1200.webp 1200w, images/net/xe-cho-co-1512.webp 1512w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Cỗ chở tận nhà" width="1512" height="2016" loading="lazy" decoding="async"></span><span class="ten">Cỗ chở tận nhà</span></a>
+      <a href="images/net/oc-huong-trang-tri-1680.webp"><span class="khung"><img src="images/net/oc-huong-trang-tri-800.webp" srcset="images/net/oc-huong-trang-tri-480.webp 480w, images/net/oc-huong-trang-tri-800.webp 800w, images/net/oc-huong-trang-tri-1200.webp 1200w, images/net/oc-huong-trang-tri-1680.webp 1680w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Ốc hương, tỉa hoa trang trí" width="2800" height="2800" loading="lazy" decoding="async"></span><span class="ten">Ốc hương, tỉa hoa trang trí</span></a>
+      <a href="images/net/mon-dong-que-750.webp"><span class="khung"><img src="images/net/mon-dong-que-750.webp" srcset="images/net/mon-dong-que-480.webp 480w, images/net/mon-dong-que-750.webp 750w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Chim câu xào bánh đa" width="750" height="1000" loading="lazy" decoding="async"></span><span class="ten">Chim câu xào bánh đa</span></a>
+      <a href="images/net/mam-co-840.webp"><span class="khung"><img src="images/net/mam-co-840.webp" srcset="images/net/mam-co-480.webp 480w, images/net/mam-co-840.webp 840w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Mâm cỗ Phú Cường" width="840" height="1000" loading="lazy" decoding="async"></span><span class="ten">Mâm cỗ Phú Cường</span></a>
+      <a href="images/net/mat-tien-dem-1680.webp"><span class="khung"><img src="images/net/mat-tien-dem-800.webp" srcset="images/net/mat-tien-dem-480.webp 480w, images/net/mat-tien-dem-800.webp 800w, images/net/mat-tien-dem-1200.webp 1200w, images/net/mat-tien-dem-1680.webp 1680w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Quán Phú Cường buổi tối" width="2048" height="1536" loading="lazy" decoding="async"></span><span class="ten">Quán Phú Cường buổi tối</span></a>
+      <a href="images/net/mon-nhau-2-563.webp"><span class="khung"><img src="images/net/mon-nhau-2-563.webp" srcset="images/net/mon-nhau-2-480.webp 480w, images/net/mon-nhau-2-563.webp 563w" sizes="(min-width:1160px) 280px, (min-width:760px) 25vw, 50vw" alt="Mèo bóp nộm" width="563" height="1000" loading="lazy" decoding="async"></span><span class="ten">Mèo bóp nộm</span></a>
     </div>
     <button class="btn btn-vien xem-het" type="button">Xem đủ 18 ảnh</button>
   </div>
@@ -869,20 +928,40 @@
 })();
 
 /* 13 thực đơn cỗ: mỗi lần mở một thực đơn. Máy tính luôn có một thực đơn hiện bên phải */
-(function(){
-  var ds=[].slice.call(document.querySelectorAll('.td')),rong=window.matchMedia('(min-width:1020px)');
+var moCo=(function(){
+  var ds=[].slice.call(document.querySelectorAll('.td')),rong=window.matchMedia('(min-width:1020px)'),
+      loc=document.querySelector('.loc'),nut=[].slice.call(loc.querySelectorAll('button')),kq=loc.querySelector('.loc-kq');
+  function mo(d){ds.forEach(function(x){x.open=x===d;});}
   ds.forEach(function(d){
     d.querySelector('summary').addEventListener('click',function(e){
       if(d.open){if(rong.matches)e.preventDefault();return;}
       e.preventDefault();
       var s=this,truoc=s.getBoundingClientRect().top;
-      ds.forEach(function(x){x.open=x===d;});
+      mo(d);
       /* giữ dòng vừa bấm đứng yên khi thực đơn phía trên đóng lại */
       window.scrollBy({top:s.getBoundingClientRect().top-truoc,behavior:'instant'});
     });
   });
-  function du(){if(rong.matches&&!ds.some(function(d){return d.open;}))ds[0].open=true;}
+  /* lọc theo món gia chủ thích */
+  function chonMon(b){
+    var mon=b.dataset.mon,con=[];
+    nut.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    ds.forEach(function(d){
+      var co=false;
+      d.querySelectorAll('li').forEach(function(li){
+        var t=!!mon&&(li.textContent.toLowerCase()+' ').indexOf(mon)>=0;
+        li.classList.toggle('trung',t);co=co||t;
+      });
+      d.hidden=!!mon&&!co;if(!d.hidden)con.push(d);
+    });
+    kq.textContent=mon?con.length+' thực đơn có '+b.textContent.toLowerCase()+'.':'';
+    mo(rong.matches||!mon?con[0]:null);
+  }
+  loc.hidden=false;
+  nut.forEach(function(b){b.addEventListener('click',function(){chonMon(b);});});
+  function du(){if(rong.matches&&!ds.some(function(d){return d.open&&!d.hidden;}))mo(ds.filter(function(d){return !d.hidden;})[0]);}
   if(rong.addEventListener)rong.addEventListener('change',du);
+  return function(i){chonMon(nut[0]);mo(ds[i]);(rong.matches?document.querySelector('.td-ds'):ds[i]).scrollIntoView();};
 })();
 
 /* Thực đơn quán: bấm chủ đề nào hiện chủ đề đó */
@@ -928,6 +1007,77 @@
     if(e.key==='ArrowLeft')hien(vt-1);
     if(e.key==='ArrowRight')hien(vt+1);
   });
+})();
+
+/* Tìm món: gõ có dấu hay không dấu đều được */
+(function(){
+  var form=document.querySelector('.tim'),o=form.querySelector('input'),xoa=form.querySelector('.tim-xoa'),chu=form.querySelector('.tim-chu'),
+      kq=document.querySelector('.tim-kq'),luoi=document.querySelector('.mq-luoi'),goc=chu.textContent;
+  function thuong(s){return s.toLowerCase().normalize('NFC');}
+  function boDau(s){return thuong(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+  function tu(s){return s.split(/[^\p{L}\p{N}]+/u).filter(Boolean);}
+  var mon=[].slice.call(document.querySelectorAll('.mq-nhom li')).map(function(li){
+    var ten=li.querySelector('span').firstChild.textContent,gia=li.querySelector('b');
+    return{ten:ten,gia:gia.textContent,hoi:gia.className==='hoi',nhom:li.closest('.mq-chude').querySelector('.mq-ten').textContent};
+  });
+  var co=[].slice.call(document.querySelectorAll('.td')).map(function(d,i){
+    return{i:i,mon:[].slice.call(d.querySelectorAll('li')).map(function(li){return li.textContent;})};
+  });
+  function khop(ten,can,ham){
+    var t=tu(ham(ten));
+    return can.every(function(c){return t.some(function(x){return x.indexOf(c)===0;});});
+  }
+  function the(ten,chuoi,lop){var e=document.createElement(ten);if(chuoi)e.textContent=chuoi;if(lop)e.className=lop;return e;}
+  function tim(){
+    var q=o.value.trim(),can=tu(boDau(q));
+    kq.textContent='';
+    xoa.hidden=!q;kq.hidden=!can.length;luoi.hidden=!!can.length;
+    if(!can.length){chu.textContent=goc;return;}
+    /* gõ có dấu thì ưu tiên đúng dấu, không có món nào mới tìm theo chữ không dấu */
+    var ham=boDau,dau=tu(thuong(q));
+    if(boDau(q)!==thuong(q)&&(mon.some(function(m){return khop(m.ten,dau,thuong);})||co.some(function(c){return c.mon.some(function(m){return khop(m,dau,thuong);});}))){ham=thuong;can=dau;}
+    var ra=mon.filter(function(m){return khop(m.ten,can,ham);}),
+        raCo=co.filter(function(c){return c.mon.some(function(m){return khop(m,can,ham);});});
+    chu.textContent=ra.length?'Tìm thấy '+ra.length+' món ở quán.':raCo.length?'Món này không có trên thực đơn quán, nhưng có trong thực đơn cỗ.':'Chưa thấy món này. Anh chị gọi 096.103.5678 để hỏi quán.';
+    if(ra.length){
+      var ul=the('ul');
+      ra.forEach(function(m){
+        var li=the('li'),s=the('span',m.ten);s.appendChild(the('small',m.nhom));
+        li.appendChild(s);li.appendChild(the('b',m.gia,m.hoi?'hoi':''));ul.appendChild(li);
+      });
+      kq.appendChild(ul);
+    }
+    if(raCo.length){
+      kq.appendChild(the('h3','Có trong thực đơn cỗ'));
+      var hop=the('div','','tim-co');
+      raCo.forEach(function(c){
+        var a=the('a','Số '+(c.i+1));a.href='#thuc-don';a.setAttribute('aria-label','Mở thực đơn cỗ số '+(c.i+1));
+        a.addEventListener('click',function(e){e.preventDefault();moCo(c.i);});hop.appendChild(a);
+      });
+      kq.appendChild(hop);
+    }
+  }
+  form.hidden=false;
+  o.addEventListener('input',tim);
+  form.addEventListener('submit',function(e){e.preventDefault();o.blur();});
+  xoa.addEventListener('click',function(){o.value='';tim();o.focus();});
+  document.querySelector('.mo-tim').addEventListener('click',function(e){
+    e.preventDefault();form.scrollIntoView();o.focus({preventScroll:true});
+  });
+  /* bấm một chủ đề từ nơi khác thì bỏ ô tìm để hiện lại thực đơn */
+  window.addEventListener('hashchange',function(){if(location.hash.indexOf('#mq-')===0&&o.value){o.value='';tim();}});
+})();
+
+/* Thanh đầu trang: tô mục đang xem */
+(function(){
+  if(!window.IntersectionObserver)return;
+  var a=[].slice.call(document.querySelectorAll('nav a')),io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var x=a.filter(function(l){return l.hash==='#'+e.target.id;})[0];if(!x)return;
+      if(e.isIntersecting)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');
+    });
+  },{rootMargin:'-45% 0px -54% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
 })();
 </script>
 </body>
