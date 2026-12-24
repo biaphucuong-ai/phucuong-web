@@ -29,7 +29,7 @@
     --nga:#F7F1E6; --do:#8E2A22; --chu:#24302c; --mo:#56605b; --ke:#dccfb4;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%}
   body{font-family:'Be Vietnam Pro',sans-serif;color:var(--chu);background:var(--nga);line-height:1.6;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:1.1;color:var(--xanh);font-variant-numeric:lining-nums;text-wrap:balance}
   h2{font-size:clamp(2.3rem,5vw,3.4rem);margin-bottom:14px}
@@ -148,7 +148,8 @@
   .td-mam ol{padding-left:28px;font-size:1.02rem}
   .td-mam li{padding:6px 0 6px 4px}
   .td-mam li::marker{color:var(--vangdam);font-size:.9em;font-variant-numeric:tabular-nums}
-  .td-mam .btns{margin-top:16px}
+  .td-nhac{margin-top:14px;font-size:.93rem;color:var(--mo)}
+  .td-mam .btns{margin-top:12px}
   .td-mam .btn{flex:1;padding:10px 12px}
   .td-mam .btn-vien{color:var(--xanh)}
 
@@ -200,7 +201,9 @@
   .mq-nhom li b{color:var(--do);white-space:nowrap;font-variant-numeric:tabular-nums}
   .mq-nhom li em{display:block;font-size:.85rem;color:var(--do);font-style:normal}
   .mq-nhom li b.hoi{color:var(--mo);font-weight:500;font-size:.92rem}
-  .mq-tiep{display:none;width:100%;margin-top:26px;background:none;color:var(--xanh);font-family:inherit;cursor:pointer}
+  .mq-cuoi{margin-top:26px}
+  .mq-cuoi .btn{flex:1;padding:10px 12px}
+  .mq-tiep{display:none;background:none;color:var(--xanh);font-family:inherit;cursor:pointer}
   .chon .mq-tiep{display:flex}
 
   /* hình ảnh */
@@ -293,7 +296,8 @@
     .td-phu{margin:6px 0 16px}
     .td-mam ol{padding-left:0;list-style-position:outside;margin-left:28px}
     .td-mam li{border-bottom:1px solid var(--ke);padding:9px 0 9px 6px}
-    .td-mam .btns{margin-top:28px}
+    .td-nhac{margin-top:22px}
+    .td-mam .btns{margin-top:14px}
     .quan{grid-template-columns:1.25fr 1fr}
     .quan-chu{align-self:center;max-width:540px;padding:72px 20px 72px 64px}
     .mq-luoi:not([hidden]){display:grid;grid-template-columns:230px 1fr;gap:64px;margin-top:36px}
@@ -301,10 +305,10 @@
     .mq-chip a{border-color:transparent;background:none;min-height:42px}
     .menu-quan.mot{grid-template-columns:1fr}
     .menu-quan.mot ul{columns:2;column-gap:48px}
-    .chon .mq-tiep{width:auto}
+    .mq-cuoi .btn{flex:none;padding:10px 22px}
     .contact{grid-template-columns:1fr 1.15fr;gap:72px}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -334,7 +338,7 @@
   <div class="hero-chu">
     <div class="script">Trọn gói tận nhà</div>
     <h1>Nấu cỗ Phú Cường</h1>
-    <p>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Đội bếp đi chợ, nấu và lên mâm tận nhà, báo giá rõ ràng trước khi nấu.</p>
+    <p>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa. Đội bếp đi chợ, nấu và lên mâm tận nhà, báo giá rõ ràng trước khi nấu.</p>
     <div class="btns goi-hero">
       <a class="btn btn-vang" href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Gọi đặt cỗ 096.103.5678</a>
       <a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Nhắn Zalo</a>
@@ -345,9 +349,9 @@
 <div class="loi-di" role="navigation" aria-label="Lối đi nhanh">
   <div class="wrap">
     <a href="#thuc-don"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 20.500h8" stroke-linecap="round"/><path d="M9 7.500c0-2 2-2 2-4M14 7.500c0-2 2-2 2-4" stroke-linecap="round"/></svg><span><b>Thực đơn cỗ</b>13 mẫu để chọn</span></a>
-    <a href="#thuc-don-quan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v12H5zM16 11h3a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 19 17h-3M9 12v4M12 12v4M5 8a2.500 2.500 0 0 1 2-4 3.500 3.500 0 0 1 6-.5A2.700 2.700 0 0 1 16 8" stroke-linecap="round"/></svg><span><b>Món quán bia</b>144 món, có giá</span></a>
+    <a href="#thuc-don-quan"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h11v12H5zM16 11h3a1.500 1.500 0 0 1 1.500 1.500v3A1.500 1.500 0 0 1 19 17h-3M9 12v4M12 12v4M5 8a2.500 2.500 0 0 1 2-4 3.500 3.500 0 0 1 6-.5A2.700 2.700 0 0 1 16 8" stroke-linecap="round"/></svg><span><b>Món quán bia</b>144 món, 11 loại</span></a>
     <a href="#thuc-don-quan" class="mo-tim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg><span><b>Tìm món</b>Gõ tên là ra</span></a>
-    <a href="#lien-he"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><b>Chỉ đường</b>Mở 9h – 22h</span></a>
+    <a href="https://www.google.com/maps?cid=14939287137280993001" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500a7 7 0 0 0-14 0C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span><b>Chỉ đường</b>Mở bản đồ</span></a>
   </div>
 </div>
 
@@ -404,6 +408,7 @@
           <h3>Thực đơn số 1</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái (5 lạng)</li><li>Bò sốt vang + bánh bao</li><li>Lươn cuộn thịt om chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 1, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -413,6 +418,7 @@
           <h3>Thực đơn số 2</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp hành gừng</li><li>Bò hầm lagu + bánh bao</li><li>Bê xào măng trúc</li><li>Lươn cuộn thịt om chuối đậu</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 2, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -422,6 +428,7 @@
           <h3>Thực đơn số 3</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp Thái (5 lạng)</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Lươn cuộn thịt om chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 3, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -431,6 +438,7 @@
           <h3>Thực đơn số 4</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực chiên xù</li><li>Bò sốt vang + bánh bao</li><li>Cá lăng om măng/chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 4, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -440,6 +448,7 @@
           <h3>Thực đơn số 5</h3>
           <p class="td-phu">9 món · Liên hệ báo giá</p>
           <ol><li>Nộm ngũ sắc</li><li>Gà luộc</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù (5 lạng)</li><li>Bò sốt cam + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi nếp cẩm</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 5, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -449,6 +458,7 @@
           <h3>Thực đơn số 6</h3>
           <p class="td-phu">11 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù</li><li>Bò sốt cam + bánh mì</li><li>Bê nhúng + rau</li><li>Nem hải sản chiên</li><li>Cá tầm chiên muối Hồng Kông</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Canh chua mọc</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 6, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -458,6 +468,7 @@
           <h3>Thực đơn số 7</h3>
           <p class="td-phu">11 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp</li><li>Bò hầm + bánh mì</li><li>Bê tơ nhúng mẻ</li><li>Nem hải sản chiên</li><li>Cá lăng chiên riềng (5 lạng)</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 7, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -467,6 +478,7 @@
           <h3>Thực đơn số 8</h3>
           <p class="td-phu">11 món · Liên hệ báo giá</p>
           <ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái</li><li>Ốc hương hấp</li><li>Bò sốt vang + bánh bao</li><li>Nem hải sản chiên</li><li>Cá lăng om măng/chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Quýt</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 8, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -476,6 +488,7 @@
           <h3>Thực đơn số 9</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm hấp</li><li>Mực chiên xù</li><li>Ốc hương hấp Thái</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 9, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -485,6 +498,7 @@
           <h3>Thực đơn số 10</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực lá hấp Thái</li><li>Ốc hương hấp sả</li><li>Bò sốt vang + bánh bao</li><li>Cá tầm om chuối đậu</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Tráng miệng</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 10, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -494,6 +508,7 @@
           <h3>Thực đơn số 11</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Nộm rau má</li><li>Gà ri hấp lá chanh</li><li>Mực ống chiên giòn</li><li>Tôm hấp sả</li><li>Bò sốt tiêu đen + bánh bao</li><li>Bê tơ nhúng mẻ</li><li>Ốc hương hấp sả</li><li>Bánh bột lọc</li><li>Xôi sen dừa</li><li>Tráng miệng</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 11, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -503,6 +518,7 @@
           <h3>Thực đơn số 12</h3>
           <p class="td-phu">10 món · Liên hệ báo giá</p>
           <ol><li>Salad rau sốt mè rang</li><li>Gà trống cương rút xương</li><li>Tôm chiên tổ yến</li><li>Mực ống hấp hành gừng</li><li>Ốc hương hấp sả</li><li>Trâu cháy tỏi bản gang</li><li>Cá lăng om măng cay</li><li>Củ quả luộc + muối vừng</li><li>Bánh răng bừa</li><li>Xôi trắng ruốc</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 12, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -512,6 +528,7 @@
           <h3>Thực đơn số 13</h3>
           <p class="td-phu">9 món · Liên hệ báo giá</p>
           <ol><li>Gà rút xương</li><li>Tôm chiên giòn</li><li>Mực lá hấp Thái</li><li>Ốc hương hấp sả</li><li>Bê xào măng trúc</li><li>Bê tơ nhúng mẻ</li><li>Bánh răng bừa</li><li>Xôi sen dừa</li><li>Hoa quả tráng miệng</li></ol>
+          <p class="td-nhac">Khi gọi, anh chị báo giúp: thực đơn số 13, ngày làm cỗ và số mâm.</p>
           <div class="btns"><a class="btn btn-do" href="tel:0961035678">Gọi hỏi giá</a><a class="btn btn-vien" href="https://zalo.me/0961035678" target="_blank" rel="noopener">Nhắn Zalo</a></div>
         </div>
       </details>
@@ -809,7 +826,7 @@
       </ul></div>
       </div>
     </div>
-    <button class="btn btn-vien mq-tiep" type="button"></button>
+    <div class="btns mq-cuoi"><button class="btn btn-vien mq-tiep" type="button"></button><a class="btn btn-do" href="tel:0961035678">Gọi đặt bàn</a></div>
     </div>
     </div>
   </div>
@@ -854,7 +871,7 @@
       </div>
       <div class="btns">
         <a class="btn btn-vang" href="https://zalo.me/0961035678" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Nhắn Zalo</a>
-        <a class="btn btn-vien" href="https://www.google.com/maps/search/?api=1&query=Đường+68+Ái+Sơn+Hạc+Thành+Thanh+Hóa" target="_blank" rel="noopener">Chỉ đường</a>
+        <a class="btn btn-vien" href="https://www.google.com/maps?cid=14939287137280993001" target="_blank" rel="noopener">Chỉ đường</a>
       </div>
       <dl>
         <div><dt>Địa chỉ</dt><dd>Đường 68 Ái Sơn, Hạc Thành, gần cầu Nguyệt Viên, Thanh Hóa</dd></div>
@@ -865,7 +882,7 @@
     </div>
     <div class="map">
       <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Đường+68+Ái+Sơn,+Hạc+Thành,+Thanh+Hóa&output=embed"
+        src="https://www.google.com/maps?cid=14939287137280993001&amp;hl=vi&amp;output=embed"
         title="Bản đồ Nhà hàng Phú Cường"></iframe>
     </div>
   </div>
@@ -878,7 +895,7 @@
 </footer>
 
 <div class="callbar">
-  <a href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Gọi đặt cỗ</a>
+  <a href="tel:0961035678"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Gọi đặt cỗ</span></a>
   <a href="https://zalo.me/0961035678" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Nhắn Zalo</a>
 </div>
 
@@ -955,9 +972,10 @@ var moCo=(function(){
       d.hidden=!!mon&&!co;if(!d.hidden)con.push(d);
     });
     kq.textContent=mon?con.length+' thực đơn có '+b.textContent.toLowerCase()+'.':'';
-    mo(rong.matches||!mon?con[0]:null);
+    mo(rong.matches?con[0]:null);
   }
   loc.hidden=false;
+  if(!rong.matches)mo(null);
   nut.forEach(function(b){b.addEventListener('click',function(){chonMon(b);});});
   function du(){if(rong.matches&&!ds.some(function(d){return d.open&&!d.hidden;}))mo(ds.filter(function(d){return !d.hidden;})[0]);}
   if(rong.addEventListener)rong.addEventListener('change',du);
@@ -974,7 +992,7 @@ var moCo=(function(){
       document.querySelector(a.hash).classList.toggle('hien',k===i);
       if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
     });
-    tiep.textContent='Xem tiếp: '+nut[(i+1)%nut.length].textContent;
+    tiep.textContent='Tiếp: '+nut[(i+1)%nut.length].textContent;
     if(cuon)document.querySelector(nut[i].hash).scrollIntoView();
   }
   function theoLink(){
@@ -1078,6 +1096,11 @@ var moCo=(function(){
     });
   },{rootMargin:'-45% 0px -54% 0px'});
   document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+  /* đang xem phần quán bia thì nút gọi dưới màn hình đổi thành đặt bàn */
+  var goi=document.querySelector('.callbar span'),quan={'quan':1,'thuc-don-quan':1},io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)goi.textContent=quan[e.target.id]?'Gọi đặt bàn':'Gọi đặt cỗ';});
+  },{rootMargin:'-45% 0px -54% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){io2.observe(s);});
 })();
 </script>
 </body>
