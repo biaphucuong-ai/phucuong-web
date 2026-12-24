@@ -103,6 +103,12 @@
   .mq-nhom li:last-child{border-bottom:0}
   .mq-nhom li b{color:var(--do);white-space:nowrap}
   .mq-nhom ul{list-style:none}
+  .dat-truoc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;max-width:760px}
+  .dat-truoc .mq-nhom{margin:0;columns:2;column-gap:28px}
+  .dat-truoc .mq-nhom li{break-inside:avoid}
+  .dt-btns{flex-direction:column;align-items:stretch}
+  .dt-zalo{color:var(--vangdam);border-color:var(--vangdam);text-align:center}
+  @media(max-width:760px){.dat-truoc{grid-template-columns:1fr}.dat-truoc .mq-nhom{columns:1}}
   .mq-nhom li em{display:block;font-size:.78rem;color:var(--do);font-style:italic}
   .mq-nhom li b.hoi{color:var(--vangdam);font-weight:600;font-size:.85rem}
   .mq-dau h3 .moi{font-family:'Be Vietnam Pro',sans-serif;font-size:.72rem;font-weight:700;color:#fff;background:var(--do);border-radius:20px;padding:3px 10px;vertical-align:middle}
@@ -371,6 +377,24 @@
       </ul></div>
     </div>
 
+    <div class="mq-dau" id="mon-dat-truoc">
+      <h3>Món đặt trước</h3>
+      <p>Các món dưới đây cần gọi đặt trước, giá liên hệ.</p>
+    </div>
+    <div class="dat-truoc">
+      <div class="mq-nhom"><ul>
+        <li><span>Ba ba</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Gỏi cá</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Thỏ</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Chồn hương</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Nhím</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Lợn rừng</span><b class="hoi">Liên hệ</b></li>
+      </ul></div>
+      <div class="btns dt-btns">
+        <a class="btn btn-vang" href="tel:0961035678">📞 Gọi đặt món: 096.103.5678</a>
+        <a class="btn btn-vien dt-zalo" href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+      </div>
+    </div>
     <div class="mq-dau">
       <h3>Thực đơn thường ngày</h3>
       <p>Giá tính theo đĩa, k = nghìn đồng. Giá có thể thay đổi theo mùa. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để đặt bàn.</p>
