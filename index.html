@@ -103,6 +103,12 @@
   .mq-nhom li:last-child{border-bottom:0}
   .mq-nhom li b{color:var(--do);white-space:nowrap}
   .mq-nhom ul{list-style:none}
+  .dat-truoc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;max-width:760px;margin-top:10px}
+  .dat-truoc .mq-nhom{margin:0;columns:2;column-gap:28px}
+  .dat-truoc .mq-nhom li{break-inside:avoid}
+  .dt-btns{flex-direction:column;align-items:stretch}
+  .dt-zalo{color:var(--vangdam);border-color:var(--vangdam);text-align:center}
+  @media(max-width:760px){.dat-truoc{grid-template-columns:1fr}.dat-truoc .mq-nhom{columns:1}}
   .mq-chip{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
   .mq-chip a{display:inline-block;padding:8px 14px;border:1px solid var(--vang);border-radius:20px;background:#fff;color:var(--xanh);text-decoration:none;font-size:.88rem;font-weight:600;white-space:nowrap}
   .mq-chip a:hover{background:var(--vang)}
@@ -299,6 +305,7 @@
       <a href="#mq-tom-muc">Tôm, mực, ốc</a>
       <a href="#mq-chim-ech">Chim câu, ếch, lươn</a>
       <a href="#mq-rau-com">Rau, cơm, mỳ</a>
+      <a href="#mon-dat-truoc">Món đặt trước</a>
     </div>
     <div class="mq-chude" id="mq-lau">
       <h4 class="mq-ten">Lẩu</h4><p class="mq-phu">Nồi sôi ấm bụng ngày rét</p>
@@ -548,6 +555,23 @@
       </div>
     </div>
 
+    <div class="mq-chude" id="mon-dat-truoc">
+      <h4 class="mq-ten">Món đặt trước</h4><p class="mq-phu">Các món dưới đây cần gọi đặt trước, giá liên hệ.</p>
+      <div class="dat-truoc">
+      <div class="mq-nhom"><ul>
+        <li><span>Ba ba</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Gỏi cá</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Thỏ</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Chồn hương</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Nhím</span><b class="hoi">Liên hệ</b></li>
+        <li><span>Lợn rừng</span><b class="hoi">Liên hệ</b></li>
+      </ul></div>
+      <div class="btns dt-btns">
+        <a class="btn btn-vang" href="tel:0961035678">📞 Gọi đặt món: 096.103.5678</a>
+        <a class="btn btn-vien dt-zalo" href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+      </div>
+      </div>
+    </div>
   </div>
 </section>
 
