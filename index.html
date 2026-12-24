@@ -60,7 +60,7 @@
   header.mo .menu-btn span{background:transparent}
   header.mo .menu-btn span::before{transform:translateY(7px) rotate(45deg)}
   header.mo .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
-  section[id],#thuc-don-quan{scroll-margin-top:72px}
+  section[id],#thuc-don-quan,.mq-chude{scroll-margin-top:72px}
   @media(max-width:760px){
     .menu-btn{display:block}
     nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--xanh);border-bottom:1px solid rgba(205,168,95,.35);box-shadow:0 10px 20px rgba(0,0,0,.25)}
@@ -103,12 +103,20 @@
   .mq-nhom li:last-child{border-bottom:0}
   .mq-nhom li b{color:var(--do);white-space:nowrap}
   .mq-nhom ul{list-style:none}
-  .dat-truoc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;max-width:760px}
+  .dat-truoc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;max-width:760px;margin-top:10px}
   .dat-truoc .mq-nhom{margin:0;columns:2;column-gap:28px}
   .dat-truoc .mq-nhom li{break-inside:avoid}
   .dt-btns{flex-direction:column;align-items:stretch}
   .dt-zalo{color:var(--vangdam);border-color:var(--vangdam);text-align:center}
   @media(max-width:760px){.dat-truoc{grid-template-columns:1fr}.dat-truoc .mq-nhom{columns:1}}
+  .mq-chip{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 26px}
+  .mq-chip a{display:inline-block;padding:8px 14px;border:1px solid var(--vang);border-radius:20px;background:#fff;color:var(--xanh);text-decoration:none;font-size:.88rem;font-weight:600;white-space:nowrap}
+  .mq-chip a:hover{background:var(--vang)}
+  @media(max-width:760px){.mq-chip{flex-wrap:nowrap;overflow-x:auto;margin:4px -20px 22px;padding:0 20px 6px;scrollbar-width:none}.mq-chip::-webkit-scrollbar{display:none}}
+  .mq-chude{scroll-margin-top:72px;margin-bottom:14px}
+  .mq-ten{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--xanh);display:inline-block;margin-right:12px}
+  .mq-phu{display:inline;color:#666;font-size:.9rem;font-style:italic}
+  .mq-chude .menu-quan{margin-top:10px}
   .mq-nhom li em{display:block;font-size:.78rem;color:var(--do);font-style:italic}
   .mq-nhom li b.hoi{color:var(--vangdam);font-weight:600;font-size:.85rem}
   .mq-dau h3 .moi{font-family:'Be Vietnam Pro',sans-serif;font-size:.72rem;font-weight:700;color:#fff;background:var(--do);border-radius:20px;padding:3px 10px;vertical-align:middle}
@@ -281,20 +289,37 @@
         </ul>
       </div>
     </div>
-    <div class="mq-dau mq-dong" id="thuc-don-quan">
-      <h3>Thực đơn mùa đông <span class="moi">Mới</span></h3>
-      <p>Lẩu nóng, nướng tại bàn, món nhâm nhi ngày rét. Món nướng tại bàn giá theo ngày, gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để hỏi giá và đặt bàn.</p>
+    <div class="mq-dau" id="thuc-don-quan">
+      <h3>Thực đơn quán bia</h3>
+      <p>Giá tính bằng nghìn đồng: 150k là 150.000 đồng. Giá có thể thay đổi theo mùa. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để đặt bàn.</p>
     </div>
-    <div class="menu-quan">
-      <div class="mq-nhom"><h4>Lẩu cá sông · lẩu đồng</h4><ul>
-        <li><span>Lẩu cá ngạnh sông Mã <em>món tủ của quán</em></span><b>250k</b></li>
-        <li><span>Lẩu ốc măng cay</span><b>200k</b></li>
+    <div class="mq-chip" role="navigation" aria-label="Chủ đề thực đơn quán">
+      <a href="#mq-lau">Lẩu</a>
+      <a href="#mq-nuong">Nướng tại bàn</a>
+      <a href="#mq-khai-vi">Khai vị, nộm</a>
+      <a href="#mq-nhau">Nhậu lai rai</a>
+      <a href="#mq-heo">Heo, lợn mán</a>
+      <a href="#mq-bo">Bò, bê</a>
+      <a href="#mq-ga-vit">Gà, vịt</a>
+      <a href="#mq-ca">Cá sông</a>
+      <a href="#mq-tom-muc">Tôm, mực, ốc</a>
+      <a href="#mq-chim-ech">Chim câu, ếch, lươn</a>
+      <a href="#mq-rau-com">Rau, cơm, mỳ</a>
+      <a href="#mon-dat-truoc">Món đặt trước</a>
+    </div>
+    <div class="mq-chude" id="mq-lau">
+      <h4 class="mq-ten">Lẩu</h4><p class="mq-phu">Nồi sôi ấm bụng ngày rét</p>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Lẩu cá sông, lẩu đồng</h4><ul>
+        <li><span>Lẩu cá ngạnh sông Mã<em>Món tủ của quán</em></span><b>250k</b></li>
         <li><span>Lẩu cá tầm</span><b>250k</b></li>
         <li><span>Lẩu cá chép om dưa</span><b>300k</b></li>
+        <li><span>Cá quả lẩu chua cay</span><b>200k</b></li>
+        <li><span>Lẩu ốc măng cay</span><b>200k</b></li>
         <li><span>Lẩu ếch măng cay</span><b>200–500k</b></li>
         <li><span>Lẩu tôm bầu</span><b>300–500k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Lẩu bò · gà · heo</h4><ul>
+      <div class="mq-nhom"><h4>Lẩu bò, gà, heo</h4><ul>
         <li><span>Dạ dày hầm tiêu</span><b>180k</b></li>
         <li><span>Chân giò giả cầy</span><b>180k</b></li>
         <li><span>Lẩu bò nhúng mẻ</span><b>200k</b></li>
@@ -304,13 +329,18 @@
         <li><span>Lẩu lòng nấu mẻ</span><b>250–500k</b></li>
         <li><span>Lẩu thập cẩm</span><b>300–500k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nướng tại bàn · bò, hải sản</h4><ul>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-nuong">
+      <h4 class="mq-ten">Nướng tại bàn</h4><p class="mq-phu">Tự tay nướng, ăn nóng từng miếng. Giá theo ngày, anh chị hỏi nhân viên giúp quán.</p>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Bò, hải sản</h4><ul>
         <li><span>Lõi vai bò</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Ba chỉ bò cuộn nấm</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Mực</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Tôm</span><b class="hoi">Hỏi quán</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nướng tại bàn · heo</h4><ul>
+      <div class="mq-nhom"><h4>Heo</h4><ul>
         <li><span>Ba chỉ heo</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Nọng heo</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Má đào</span><b class="hoi">Hỏi quán</b></li>
@@ -321,67 +351,213 @@
         <li><span>Dồi sụn</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Dạ dày</span><b class="hoi">Hỏi quán</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Ăn kèm đồ nướng</h4><ul>
+      <div class="mq-nhom"><h4>Ăn kèm</h4><ul>
         <li><span>Kim chi</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Đậu bắp</span><b class="hoi">Hỏi quán</b></li>
         <li><span>Cà tím</span><b class="hoi">Hỏi quán</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Khởi động</h4><ul>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-khai-vi">
+      <h4 class="mq-ten">Khai vị, nộm</h4><p class="mq-phu">Gọi trước trong lúc chờ món</p>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Khai vị</h4><ul>
         <li><span>Đậu lướt ván / chiên giòn</span><b>30k</b></li>
-        <li><span>Trứng gà ngải cứu</span><b>30k</b></li>
-        <li><span>Tóp mỡ cà chua + rau sống</span><b>90k</b></li>
         <li><span>Đậu tẩm hành</span><b>40k</b></li>
+        <li><span>Trứng gà lá mơ / ngải cứu</span><b>30k</b></li>
+        <li><span>Ngô chiên</span><b>30k</b></li>
         <li><span>Khoai tây chiên</span><b>40k</b></li>
+        <li><span>Ruốc mướp đắng</span><b>70k</b></li>
+        <li><span>Tóp mỡ dưa chua</span><b>70k</b></li>
+        <li><span>Tóp mỡ cà chua + rau sống</span><b>90k</b></li>
+        <li><span>Nem nướng</span><b>80k</b></li>
+        <li><span>Nem tái chanh</span><b>80k</b></li>
+        <li><span>Mực khô nướng / chiên mắm</span><b>160k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nâng ly · heo</h4><ul>
+      <div class="mq-nhom"><h4>Nộm</h4><ul>
+        <li><span>Nộm bò hoa chuối</span><b>80k</b></li>
+        <li><span>Nộm tai heo</span><b>90k</b></li>
+        <li><span>Nộm sứa</span><b>100k</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-nhau">
+      <h4 class="mq-ten">Nhậu lai rai</h4><p class="mq-phu">Nhâm nhi cùng bia, rượu</p>
+      <div class="menu-quan">
+      <div class="mq-nhom"><ul>
+        <li><span>Dắt xúc bánh đa</span><b>80k</b></li>
+        <li><span>Tai heo bóp thính</span><b>80k</b></li>
+        <li><span>Chân gà chiên mắm</span><b>90k</b></li>
+        <li><span>Dế trứng rang sả ớt</span><b>90k</b></li>
+        <li><span>Cá bống lá lốt</span><b>100k</b></li>
+        <li><span>Lòng dồi sụn nướng</span><b>100k</b></li>
+        <li><span>Tôm càng trứng nướng</span><b>120k</b></li>
+        <li><span>Lưỡi heo chấm mắm chua</span><b>150k</b></li>
+        <li><span>Ve sầu xào lá chanh</span><b>150k</b></li>
+        <li><span>Chim sẻ nướng lá chanh</span><b>150k</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-heo">
+      <h4 class="mq-ten">Heo, lợn mán</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Heo</h4><ul>
         <li><span>Nõn đuôi xào dưa chua</span><b>100k</b></li>
-        <li><span>Dải heo xào dưa chua</span><b>130k</b></li>
         <li><span>Lòng non xào thơm</span><b>100k</b></li>
+        <li><span>Lòng xào dưa chua</span><b>110k</b></li>
+        <li><span>Dải heo xào dưa chua</span><b>130k</b></li>
+        <li><span>Dải lợn nướng muối ớt</span><b>150k</b></li>
         <li><span>Má đào cháy tỏi bàn gang</span><b>150k</b></li>
         <li><span>Nạc má nướng muối ớt</span><b>150k</b></li>
-        <li><span>Lòng dồi sụn nướng</span><b>100k</b></li>
+        <li><span>Má heo nổ bì</span><b>150k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nâng ly · bò</h4><ul>
+      <div class="mq-nhom"><h4>Lợn mán</h4><ul>
+        <li><span>Lợn mán hấp</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán xào lăn</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán rang muối</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán nhúng mẻ</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán bóp tái chanh</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán nướng riềng mẻ</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán nấu giả cầy</span><b class="hoi">Theo cân</b></li>
+        <li><span>Lợn mán canh khoai</span><b class="hoi">Theo cân</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-bo">
+      <h4 class="mq-ten">Bò, bê</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><ul>
+        <li><span>Bò - Bê xào rau muống</span><b>130k</b></li>
         <li><span>Bò xào măng trúc</span><b>150k</b></li>
-        <li><span>Bò cuốn lá cải</span><b>150k</b></li>
+        <li><span>Bò - Bê cuốn lá cải</span><b>150k</b></li>
         <li><span>Bò cháy tỏi sốt bàn gang</span><b>150k</b></li>
+        <li><span>Bò - Bê cháy tiêu xanh</span><b>150k</b></li>
+        <li><span>Bò - Bê xào sả ớt / xào lá lốt</span><b>150k</b></li>
+        <li><span>Bê hấp giấy bạc</span><b>150k</b></li>
+        <li><span>Bê tái chanh</span><b>150k</b></li>
+        <li><span>Bò - Bê nhúng mẻ</span><b>200k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nâng ly · gà</h4><ul>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-ga-vit">
+      <h4 class="mq-ten">Gà, vịt</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Gà</h4><ul>
         <li><span>Gà rang muối</span><b>160k</b></li>
         <li><span>Gà chiên mắm</span><b>160k</b></li>
-        <li><span>Gà nấu mẻ</span><b>160k</b></li>
+        <li><span>Gà rang sả ớt</span><b>160k</b></li>
+        <li><span>Gà nấu xáo / nấu mẻ</span><b>160k</b></li>
+        <li><span>Gà gỏi gà xé phay</span><b>160k</b></li>
+        <li><span>Gà hấp lá chanh</span><b>200k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nâng ly · cá sông, ốc, mực</h4><ul>
+      <div class="mq-nhom"><h4>Vịt</h4><ul>
+        <li><span>Vịt om sấu</span><b>160k</b></li>
+        <li><span>Vịt om măng cay</span><b>160k</b></li>
+        <li><span>Vịt nấu giả cầy / nấu mẻ</span><b>160k</b></li>
+        <li><span>Vịt rang muối / rang riềng</span><b>160k</b></li>
+        <li><span>Vịt hấp sả / hấp riềng mẻ</span><b>250k</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-ca">
+      <h4 class="mq-ten">Cá sông</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Cá ngạnh sông Mã</h4><ul>
         <li><span>Cá ngạnh nướng riềng mẻ</span><b>200k</b></li>
+        <li><span>Ngạnh sông Mã om măng</span><b>250k</b></li>
+        <li><span>Ngạnh sông Mã om chuối đậu</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cá tầm</h4><ul>
         <li><span>Cá tầm rang muối</span><b>170k</b></li>
+        <li><span>Cá tầm chiên vừng</span><b>170k</b></li>
+        <li><span>Cá tầm nướng muối ớt</span><b>170k</b></li>
         <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
+        <li><span>Cá tầm om chuối đậu</span><b>200k</b></li>
+        <li><span>Cá tầm om măng</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cá lăng</h4><ul>
+        <li><span>Cá lăng rang muối</span><b>150k</b></li>
+        <li><span>Cá lăng chiên xù</span><b>150k</b></li>
+        <li><span>Cá lăng nướng muối ớt</span><b>150k</b></li>
+        <li><span>Cá lăng nướng riềng mẻ</span><b>150k</b></li>
+        <li><span>Cá lăng om măng</span><b>200k</b></li>
+        <li><span>Cá lăng om chuối đậu</span><b>200k</b></li>
+        <li><span>Cá lăng hấp xì dầu</span><b>200k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cá quả</h4><ul>
+        <li><span>Cá quả nướng riềng mẻ</span><b>150k</b></li>
+        <li><span>Cá quả nhúng rau cải</span><b>200k</b></li>
+        <li><span>Cá quả hấp dưa chua</span><b>200k</b></li>
+        <li><span>Cá quả hấp xì dầu</span><b>200k</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-tom-muc">
+      <h4 class="mq-ten">Tôm, mực, ốc</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Tôm</h4><ul>
+        <li><span>Tôm rảo cuốn cải</span><b>100k</b></li>
+        <li><span>Tôm hấp bia</span><b>180k</b></li>
+        <li><span>Tôm nướng mọi</span><b>180k</b></li>
+        <li><span>Tôm xóc muối</span><b>180k</b></li>
+        <li><span>Tôm chiên hoàng bào</span><b>180k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Mực, ốc</h4><ul>
         <li><span>Ốc nhồi hấp sả</span><b>130k</b></li>
+        <li><span>Mực ống - Mực trứng hấp bia</span><b>200k</b></li>
+        <li><span>Mực ống - Mực trứng nướng mọi</span><b>200k</b></li>
+        <li><span>Mực ống - Mực trứng nhúng mẻ</span><b>200k</b></li>
+        <li><span>Mực ống chiên xù</span><b>200k</b></li>
+        <li><span>Mực ống chiên giòn</span><b>200k</b></li>
         <li><span>Mực hấp Thái</span><b>250k</b></li>
         <li><span>Mực xào thập cẩm</span><b>250k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Nâng ly · chim câu, ếch</h4><ul>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-chim-ech">
+      <h4 class="mq-ten">Chim câu, ếch, lươn</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Chim câu</h4><ul>
+        <li><span>Chim câu xào hành răm</span><b>150k</b></li>
+        <li><span>Chim câu xào lá lốt</span><b>150k</b></li>
+        <li><span>Chim câu quay</span><b>150k</b></li>
         <li><span>Chim câu xào bánh đa</span><b>170k</b></li>
         <li><span>Chim câu băm xúc bánh đa</span><b>170k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Ếch</h4><ul>
         <li><span>Ếch rang muối</span><b>120k</b></li>
         <li><span>Ếch xào măng cay</span><b>120k</b></li>
-        <li><span>Ếch om chuối đậu</span><b>180k</b></li>
+        <li><span>Ếch chiên mắm</span><b>140k</b></li>
+        <li><span>Ếch xào cà</span><b>140k</b></li>
+        <li><span>Ếch om chuối đậu / om cà</span><b>180k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Ấm bụng</h4><ul>
+      <div class="mq-nhom"><h4>Lươn</h4><ul>
+        <li><span>Lươn xào sả ớt</span><b>150k</b></li>
+        <li><span>Lươn xào hoa chuối</span><b>150k</b></li>
+        <li><span>Lươn om chuối đậu</span><b>250k</b></li>
+      </ul></div>
+      </div>
+    </div>
+    <div class="mq-chude" id="mq-rau-com">
+      <h4 class="mq-ten">Rau, cơm, mỳ</h4>
+      <div class="menu-quan">
+      <div class="mq-nhom"><h4>Rau</h4><ul>
+        <li><span>Rau muống luộc / xào</span><b>30k</b></li>
+        <li><span>Rau lang luộc / xào</span><b>30k</b></li>
+        <li><span>Rau cải luộc / xào</span><b>30k</b></li>
+        <li><span>Mướp đắng xào trứng</span><b>45k</b></li>
+        <li><span>Măng trúc luộc / xào</span><b>70k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cơm, mỳ</h4><ul>
         <li><span>Cơm rang</span><b>60–150k</b></li>
         <li><span>Mỳ xào</span><b>60–150k</b></li>
       </ul></div>
-      <div class="mq-nhom"><h4>Rau</h4><ul>
-        <li><span>Rau muống luộc / xào</span><b>30k</b></li>
-        <li><span>Rau cải luộc / xào</span><b>30k</b></li>
-        <li><span>Măng trúc luộc / xào</span><b>70k</b></li>
-      </ul></div>
+      </div>
     </div>
 
-    <div class="mq-dau" id="mon-dat-truoc">
-      <h3>Món đặt trước</h3>
-      <p>Các món dưới đây cần gọi đặt trước, giá liên hệ.</p>
-    </div>
-    <div class="dat-truoc">
+    <div class="mq-chude" id="mon-dat-truoc">
+      <h4 class="mq-ten">Món đặt trước</h4><p class="mq-phu">Các món dưới đây cần gọi đặt trước, giá liên hệ.</p>
+      <div class="dat-truoc">
       <div class="mq-nhom"><ul>
         <li><span>Ba ba</span><b class="hoi">Liên hệ</b></li>
         <li><span>Gỏi cá</span><b class="hoi">Liên hệ</b></li>
@@ -394,152 +570,7 @@
         <a class="btn btn-vang" href="tel:0961035678">📞 Gọi đặt món: 096.103.5678</a>
         <a class="btn btn-vien dt-zalo" href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
       </div>
-    </div>
-    <div class="mq-dau">
-      <h3>Thực đơn thường ngày</h3>
-      <p>Giá tính theo đĩa, k = nghìn đồng. Giá có thể thay đổi theo mùa. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để đặt bàn.</p>
-    </div>
-    <div class="menu-quan">
-      <div class="mq-nhom"><h4>Cá tầm</h4><ul>
-        <li><span>Cá tầm om măng</span><b>250k</b></li>
-        <li><span>Cá tầm rang muối</span><b>170k</b></li>
-        <li><span>Cá tầm chiên vừng</span><b>170k</b></li>
-        <li><span>Cá tầm om chuối đậu</span><b>200k</b></li>
-        <li><span>Cá tầm nướng muối ớt</span><b>170k</b></li>
-        <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Cá lăng</h4><ul>
-        <li><span>Cá lăng om măng</span><b>200k</b></li>
-        <li><span>Cá lăng om chuối đậu</span><b>200k</b></li>
-        <li><span>Cá lăng hấp xì dầu</span><b>200k</b></li>
-        <li><span>Cá lăng rang muối</span><b>150k</b></li>
-        <li><span>Cá lăng chiên xù</span><b>150k</b></li>
-        <li><span>Cá lăng nướng muối ớt</span><b>150k</b></li>
-        <li><span>Cá lăng nướng riềng mẻ</span><b>150k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Cá quả</h4><ul>
-        <li><span>Cá quả nướng riềng mẻ</span><b>150k</b></li>
-        <li><span>Cá quả lẩu chua cay</span><b>200k</b></li>
-        <li><span>Cá quả nhúng rau cải</span><b>200k</b></li>
-        <li><span>Cá quả hấp dưa chua</span><b>200k</b></li>
-        <li><span>Cá quả hấp xì dầu</span><b>200k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Ngạnh sông Mã</h4><ul>
-        <li><span>Ngạnh sông Mã om măng</span><b>250k</b></li>
-        <li><span>Ngạnh sông Mã om chuối đậu</span><b>250k</b></li>
-        <li><span>Ngạnh sông Mã lẩu</span><b>250k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Bò - bê</h4><ul>
-        <li><span>Bò - Bê nhúng mẻ</span><b>200k</b></li>
-        <li><span>Bò - Bê xào rau muống</span><b>130k</b></li>
-        <li><span>Bò xào măng trúc</span><b>150k</b></li>
-        <li><span>Bò - Bê cuốn lá cải</span><b>150k</b></li>
-        <li><span>Bê hấp giấy bạc</span><b>150k</b></li>
-        <li><span>Bê tái chanh</span><b>150k</b></li>
-        <li><span>Bò - Bê cháy tiêu xanh</span><b>150k</b></li>
-        <li><span>Bò - Bê xào sả ớt / xào lá lốt</span><b>150k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Chim câu</h4><ul>
-        <li><span>Chim câu xào hành răm</span><b>150k</b></li>
-        <li><span>Chim câu xào lá lốt</span><b>150k</b></li>
-        <li><span>Chim câu quay</span><b>150k</b></li>
-        <li><span>Chim câu băm xúc bánh đa</span><b>170k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Mực ống - mực trứng</h4><ul>
-        <li><span>Mực ống - Mực trứng hấp bia</span><b>200k</b></li>
-        <li><span>Mực ống - Mực trứng nướng mọi</span><b>200k</b></li>
-        <li><span>Mực ống chiên xù</span><b>200k</b></li>
-        <li><span>Mực ống chiên giòn</span><b>200k</b></li>
-        <li><span>Mực ống - Mực trứng nhúng mẻ</span><b>200k</b></li>
-        <li><span>Mực xào thập cẩm</span><b>250k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Tôm</h4><ul>
-        <li><span>Tôm hấp bia</span><b>180k</b></li>
-        <li><span>Tôm nướng mọi</span><b>180k</b></li>
-        <li><span>Tôm xóc muối</span><b>180k</b></li>
-        <li><span>Tôm chiên hoàng bào</span><b>180k</b></li>
-        <li><span>Tôm rảo cuốn cải</span><b>100k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Gà</h4><ul>
-        <li><span>Gà rang muối</span><b>160k</b></li>
-        <li><span>Gà chiên mắm</span><b>160k</b></li>
-        <li><span>Gà hấp lá chanh</span><b>200k</b></li>
-        <li><span>Gà rang sả ớt</span><b>160k</b></li>
-        <li><span>Gà nấu xáo / nấu mẻ</span><b>160k</b></li>
-        <li><span>Gà gỏi gà xé phay</span><b>160k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Vịt</h4><ul>
-        <li><span>Vịt om sấu</span><b>160k</b></li>
-        <li><span>Vịt om măng cay</span><b>160k</b></li>
-        <li><span>Vịt nấu giả cầy / nấu mẻ</span><b>160k</b></li>
-        <li><span>Vịt hấp sả / hấp riềng mẻ</span><b>250k</b></li>
-        <li><span>Vịt rang muối / rang riềng</span><b>160k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Ếch</h4><ul>
-        <li><span>Ếch rang muối</span><b>120k</b></li>
-        <li><span>Ếch chiên mắm</span><b>140k</b></li>
-        <li><span>Ếch xào cà</span><b>140k</b></li>
-        <li><span>Ếch xào măng cay</span><b>120k</b></li>
-        <li><span>Ếch om chuối đậu / om cà</span><b>180k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Lươn</h4><ul>
-        <li><span>Lươn xào sả ớt</span><b>150k</b></li>
-        <li><span>Lươn xào hoa chuối</span><b>150k</b></li>
-        <li><span>Lươn om chuối đậu</span><b>250k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Nhậu lai rai</h4><ul>
-        <li><span>Ve sầu xào lá chanh</span><b>150k</b></li>
-        <li><span>Dế trứng rang sả ớt</span><b>90k</b></li>
-        <li><span>Chân gà chiên mắm</span><b>90k</b></li>
-        <li><span>Lòng xào dưa chua</span><b>110k</b></li>
-        <li><span>Má đào cháy tỏi</span><b>150k</b></li>
-        <li><span>Dắt xúc bánh đa</span><b>80k</b></li>
-        <li><span>Lòng dồi sụn nướng</span><b>100k</b></li>
-        <li><span>Tai heo bóp thính</span><b>80k</b></li>
-        <li><span>Lưỡi heo chấm mắm chua</span><b>150k</b></li>
-        <li><span>Cá bống lá lốt</span><b>100k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Quay - nướng</h4><ul>
-        <li><span>Má heo nổ bì</span><b>150k</b></li>
-        <li><span>Nạc má nướng muối ớt</span><b>150k</b></li>
-        <li><span>Cá lăng nướng riềng mẻ</span><b>150k</b></li>
-        <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
-        <li><span>Tôm càng trứng nướng</span><b>120k</b></li>
-        <li><span>Dải lợn nướng muối ớt</span><b>150k</b></li>
-        <li><span>Chim sẻ nướng lá chanh</span><b>150k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Lợn mán</h4><ul>
-        <li><span>Lợn mán hấp</span><b>Theo cân</b></li>
-        <li><span>Lợn mán xào lăn</span><b>Theo cân</b></li>
-        <li><span>Lợn mán rang muối</span><b>Theo cân</b></li>
-        <li><span>Lợn mán nhúng mẻ</span><b>Theo cân</b></li>
-        <li><span>Lợn mán bóp tái chanh</span><b>Theo cân</b></li>
-        <li><span>Lợn mán nướng riềng mẻ</span><b>Theo cân</b></li>
-        <li><span>Lợn mán nấu giả cầy</span><b>Theo cân</b></li>
-        <li><span>Lợn mán canh khoai</span><b>Theo cân</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Khai vị</h4><ul>
-        <li><span>Ngô chiên</span><b>30k</b></li>
-        <li><span>Nem nướng</span><b>80k</b></li>
-        <li><span>Nem tái chanh</span><b>80k</b></li>
-        <li><span>Ruốc mướp đắng</span><b>70k</b></li>
-        <li><span>Đậu tẩm hành</span><b>40k</b></li>
-        <li><span>Đậu lướt ván / Chiên giòn</span><b>30k</b></li>
-        <li><span>Tóp mỡ dưa chua</span><b>70k</b></li>
-        <li><span>Trứng gà lá mơ / Ngải cứu</span><b>30k</b></li>
-        <li><span>Mực khô nướng / Chiên mắm</span><b>160k</b></li>
-      </ul></div>
-      <div class="mq-nhom"><h4>Nộm - rau</h4><ul>
-        <li><span>Nộm bò hoa chuối</span><b>80k</b></li>
-        <li><span>Nộm sứa</span><b>100k</b></li>
-        <li><span>Nộm tai heo</span><b>90k</b></li>
-        <li><span>Rau lang luộc / Xào</span><b>30k</b></li>
-        <li><span>Rau muống luộc / Xào</span><b>30k</b></li>
-        <li><span>Rau cải luộc / Xào</span><b>30k</b></li>
-        <li><span>Măng trúc luộc / Xào</span><b>70k</b></li>
-        <li><span>Mướp đắng xào trứng</span><b>45k</b></li>
-        <li><span>Rau sống tóp mỡ cà chua</span><b>90k</b></li>
-      </ul></div>
+      </div>
     </div>
   </div>
 </section>
