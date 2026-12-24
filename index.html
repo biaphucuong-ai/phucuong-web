@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhà hàng Phú Cường – Ẩm thực đồng quê & Nấu cỗ trọn gói tại Thanh Hóa</title>
-<meta name="description" content="Quán bia Phú Cường – ẩm thực đồng quê, món lạ, cá sông. Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa. Hotline 096.103.5678.">
+<title>Nấu cỗ trọn gói tận nhà Phú Cường – Cỗ cưới, cỗ giỗ tại Thanh Hóa</title>
+<meta name="description" content="Nấu cỗ tại nhà trọn gói Phú Cường: cỗ cưới, cỗ giỗ, mừng thọ, tân gia tại Thanh Hóa, 13 thực đơn mẫu. Kèm quán bia ẩm thực đồng quê. Hotline 096.103.5678.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <meta name="theme-color" content="#0F2B25">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Nhà hàng Phú Cường">
 <meta property="og:url" content="https://biaphucuong-ai.github.io/phucuong-web/">
-<meta property="og:title" content="Nhà hàng Phú Cường – Ẩm thực đồng quê & Nấu cỗ trọn gói tại Thanh Hóa">
-<meta property="og:description" content="Quán bia đồng quê, món lạ, cá sông. Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Hotline 096.103.5678.">
+<meta property="og:title" content="Nấu cỗ trọn gói tận nhà Phú Cường – Cỗ cưới, cỗ giỗ tại Thanh Hóa">
+<meta property="og:description" content="Nấu cỗ tại nhà trọn gói: cỗ cưới, cỗ giỗ, mừng thọ, tân gia. 13 thực đơn mẫu, báo giá rõ ràng. Quán bia đồng quê mở 9h–22h. Hotline 096.103.5678.">
 <meta property="og:image" content="https://biaphucuong-ai.github.io/phucuong-web/images/anh-chia-se.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -77,6 +77,8 @@
   .btn-vang{background:var(--vang);color:var(--xanh)}
   .btn-vien{border:1.5px solid var(--vang);color:var(--vang)}
   .btn:hover{filter:brightness(1.08)}
+  .hero p.hero-quan{margin:26px auto 0;font-size:.92rem;opacity:.8}
+  .hero-quan a{color:var(--vang)}
 
   /* two pillars */
   .pillars{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
@@ -86,6 +88,23 @@
   .card ul{list-style:none;margin-top:14px}
   .card li{padding:6px 0 6px 22px;position:relative}
   .card li:before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--vang)}
+  .quan-card{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:8px}
+  .card.quan-card .ph{width:100%;height:100%;min-height:260px;margin:0;border-radius:10px}
+  @media(max-width:760px){.quan-card{grid-template-columns:1fr;gap:18px}.card.quan-card .ph{height:220px;min-height:0}}
+  .menu .so .moi{font-family:'Be Vietnam Pro',sans-serif;font-size:.7rem;font-weight:700;color:#fff;background:var(--do);border-radius:20px;padding:2px 9px;vertical-align:middle}
+  .mq-dau{margin:44px 0 18px}
+  .mq-dau h3{font-size:1.9rem;margin-bottom:4px}
+  .mq-dau p{color:#555;font-size:.93rem}
+  .menu-quan{columns:3 260px;column-gap:20px}
+  .mq-nhom{break-inside:avoid;background:#fff;border:1px solid #e8dfcc;border-radius:12px;padding:16px 18px 10px;margin-bottom:20px}
+  .mq-nhom h4{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vangdam);margin-bottom:6px}
+  .mq-nhom li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed #eee5d3;font-size:.93rem}
+  .mq-nhom li:last-child{border-bottom:0}
+  .mq-nhom li b{color:var(--do);white-space:nowrap}
+  .mq-nhom ul{list-style:none}
+  .mq-nhom li em{display:block;font-size:.78rem;color:var(--do);font-style:italic}
+  .mq-nhom li b.hoi{color:var(--vangdam);font-weight:600;font-size:.85rem}
+  .mq-dau h3 .moi{font-family:'Be Vietnam Pro',sans-serif;font-size:.72rem;font-weight:700;color:#fff;background:var(--do);border-radius:20px;padding:3px 10px;vertical-align:middle}
   .card .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--do);border:1px solid var(--do);border-radius:20px;padding:2px 10px;margin-bottom:12px}
 
   /* nau co */
@@ -154,9 +173,9 @@
     <a class="brand" href="#top"><img class="logo-sm" src="images/logo-pc-nen-toi.png" alt="Logo Phú Cường"><b>PHÚ CƯỜNG</b></a>
     <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="menu-chinh"><span></span></button>
     <nav id="menu-chinh">
-      <a href="#quan">Quán</a>
       <a href="#nau-co">Nấu cỗ</a>
-      <a href="#thuc-don">Thực đơn</a>
+      <a href="#thuc-don">Thực đơn cỗ</a>
+      <a href="#quan">Quán bia</a>
       <a href="#hinh-anh">Hình ảnh</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
@@ -166,45 +185,14 @@
 <section class="hero" id="top">
   <div class="wrap">
     <img class="logo-lg" src="images/logo-pc-nen-toi.png" alt="Logo Nhà hàng Phú Cường">
-    <div class="script">Ẩm thực đồng quê</div>
-    <h1>Nhà hàng Phú Cường</h1>
-    <p>Quán bia với những món quê, món lạ đậm vị Thanh Hóa và dịch vụ nấu cỗ trọn gói tận nhà cho mọi dịp vui, dịp giỗ của gia đình bạn.</p>
+    <div class="script">Trọn gói tận nhà</div>
+    <h1>Nấu cỗ Phú Cường</h1>
+    <p>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia. Đội bếp Phú Cường đi chợ, nấu và lên mâm tận nhà, thực đơn theo ngân sách từng mâm, báo giá rõ ràng trước khi nấu.</p>
     <div class="btns">
-      <a class="btn btn-vang" href="tel:0961035678">Gọi đặt bàn / đặt cỗ</a>
-      <a class="btn btn-vien" href="#nau-co">Xem dịch vụ nấu cỗ</a>
+      <a class="btn btn-vang" href="tel:0961035678">📞 Gọi đặt cỗ: 096.103.5678</a>
+      <a class="btn btn-vien" href="#thuc-don">Xem 13 thực đơn cỗ</a>
     </div>
-  </div>
-</section>
-
-<section id="quan">
-  <div class="wrap">
-    <div class="eyebrow">Hai dịch vụ</div>
-    <h2>Một cái tên, hai cách phục vụ</h2>
-    <div class="divider"></div>
-    <div class="pillars">
-      <div class="card">
-        <img class="ph" src="images/anh/mat-tien-dem.jpg" alt="Mặt tiền quán bia Phú Cường buổi tối" loading="lazy">
-        <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
-        <h3>Quán bia Phú Cường</h3>
-        <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
-        <ul>
-          <li>Món quê, món lạ theo mùa</li>
-          <li>Cá tươi sống tại bể</li>
-          <li>Nhận đặt bàn nhóm, liên hoan</li>
-        </ul>
-      </div>
-      <div class="card">
-        <img class="ph" src="images/anh/dau-bep-goi-ca.jpg" alt="Đầu bếp Phú Cường bày gỏi cá" loading="lazy" style="object-position:center 30%">
-        <span class="tag">Nhận cỗ tại nhà</span>
-        <h3>Nấu cỗ trọn gói Phú Cường</h3>
-        <p>Đội bếp nấu tận nơi, lên thực đơn theo ngân sách từng mâm và phong tục từng nhà.</p>
-        <ul>
-          <li>Cỗ cưới, cỗ giỗ, mừng thọ, tân gia</li>
-          <li>Thực đơn theo số mâm và giá mỗi mâm</li>
-          <li>Báo giá rõ ràng trước khi nấu</li>
-        </ul>
-      </div>
-    </div>
+    <p class="hero-quan">Quán bia ẩm thực đồng quê mở 9h – 22h hằng ngày · <a href="#quan">Xem quán</a></p>
   </div>
 </section>
 
@@ -227,31 +215,295 @@
       <div class="step"><b>Nấu tận nhà</b><span>Đội bếp đến nấu, lên mâm đúng giờ.</span></div>
     </div>
 
-    <div class="note">Xem <a href="#thuc-don"><b>12 thực đơn mẫu</b></a> bên dưới. Giá mỗi mâm tùy thực đơn và số lượng. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để nhận báo giá.</div>
+    <div class="note">Xem <a href="#thuc-don"><b>13 thực đơn mẫu</b></a> bên dưới. Giá mỗi mâm tùy thực đơn và số lượng. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để nhận báo giá.</div>
   </div>
 </section>
 
 <section id="thuc-don">
   <div class="wrap">
     <div class="eyebrow">Thực đơn mâm cỗ</div>
-    <h2>12 thực đơn mẫu</h2>
+    <h2>13 thực đơn mẫu</h2>
     <div class="divider"></div>
     <p class="lead">Giá tính theo mâm. Gia chủ có thể đổi món trong thực đơn theo ý, Phú Cường báo lại giá sau khi đổi.</p>
     <div class="menus">
-      <div class="menu"><div class="so">Thực đơn số 1</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái (5 lạng)</li><li>Bò sốt vang + bánh bao</li><li>Lươn cuộn thịt om chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 2</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp hành gừng</li><li>Bò hầm lagu + bánh bao</li><li>Bê xào măng trúc</li><li>Lươn cuộn thịt om chuối đậu</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 3</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp Thái (5 lạng)</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Lươn cuộn thịt om chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 4</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực chiên xù</li><li>Bò sốt vang + bánh bao</li><li>Cá lăng om măng/chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 5</div><div class="gia">1.100.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà luộc</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù (5 lạng)</li><li>Bò sốt cam + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 6</div><div class="gia">1.150.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù</li><li>Bò sốt cam + bánh mì</li><li>Bê nhúng + rau</li><li>Nem hải sản chiên</li><li>Cá tầm chiên muối Hồng Kông</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Canh chua mọc</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 7</div><div class="gia">1.200.000 đ<small> / mâm</small></div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp</li><li>Bò hầm + bánh mì</li><li>Bê tơ nhúng mẻ</li><li>Nem hải sản chiên</li><li>Cá lăng chiên riềng (5 lạng)</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 8</div><div class="gia">1.250.000 đ<small> / mâm</small></div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái</li><li>Ốc hương hấp</li><li>Bò sốt vang + bánh bao</li><li>Nem hải sản chiên</li><li>Cá lăng om măng/chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Quýt</li></ol></div>
-      <div class="menu"><div class="so">Thực đơn số 9</div><div class="gia">1.250.000 đ<small> / mâm</small></div><ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm hấp</li><li>Mực chiên xù</li><li>Ốc hương hấp Thái</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 1</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái (5 lạng)</li><li>Bò sốt vang + bánh bao</li><li>Lươn cuộn thịt om chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 2</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp hành gừng</li><li>Bò hầm lagu + bánh bao</li><li>Bê xào măng trúc</li><li>Lươn cuộn thịt om chuối đậu</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 3</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp Thái (5 lạng)</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Lươn cuộn thịt om chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 4</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực chiên xù</li><li>Bò sốt vang + bánh bao</li><li>Cá lăng om măng/chuối đậu</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 5</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Nộm ngũ sắc</li><li>Gà luộc</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù (5 lạng)</li><li>Bò sốt cam + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi nếp cẩm</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 6</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực chiên xù</li><li>Bò sốt cam + bánh mì</li><li>Bê nhúng + rau</li><li>Nem hải sản chiên</li><li>Cá tầm chiên muối Hồng Kông</li><li>Miến hấp măng giò</li><li>Xôi Hoàng Phố</li><li>Canh chua mọc</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 7</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm hấp (6 con)</li><li>Mực hấp</li><li>Bò hầm + bánh mì</li><li>Bê tơ nhúng mẻ</li><li>Nem hải sản chiên</li><li>Cá lăng chiên riềng (5 lạng)</li><li>Củ quả luộc</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Mía</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 8</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Nộm ngũ sắc</li><li>Gà rút xương</li><li>Tôm chiên muối Hồng Kông</li><li>Mực hấp Thái</li><li>Ốc hương hấp</li><li>Bò sốt vang + bánh bao</li><li>Nem hải sản chiên</li><li>Cá lăng om măng/chuối đậu</li><li>Miến hấp măng giò</li><li>Xôi nếp cẩm</li><li>Quýt</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 9</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm hấp</li><li>Mực chiên xù</li><li>Ốc hương hấp Thái</li><li>Bò hầm + bánh bao</li><li>Nem hải sản chiên</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Quất</li></ol></div>
       <div class="menu"><div class="so">Thực đơn số 10</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad trứng cua rong biển</li><li>Gà rút xương</li><li>Tôm chiên hoàng bào</li><li>Mực lá hấp Thái</li><li>Ốc hương hấp sả</li><li>Bò sốt vang + bánh bao</li><li>Cá tầm om chuối đậu</li><li>Bánh răng bừa</li><li>Xôi Hoàng Phố</li><li>Tráng miệng</li></ol></div>
       <div class="menu"><div class="so">Thực đơn số 11</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Nộm rau má</li><li>Gà ri hấp lá chanh</li><li>Mực ống chiên giòn</li><li>Tôm hấp sả</li><li>Bò sốt tiêu đen + bánh bao</li><li>Bê tơ nhúng mẻ</li><li>Ốc hương hấp sả</li><li>Bánh bột lọc</li><li>Xôi sen dừa</li><li>Tráng miệng</li></ol></div>
       <div class="menu"><div class="so">Thực đơn số 12</div><div class="gia lh">Liên hệ báo giá</div><ol><li>Salad rau sốt mè rang</li><li>Gà trống cương rút xương</li><li>Tôm chiên tổ yến</li><li>Mực ống hấp hành gừng</li><li>Ốc hương hấp sả</li><li>Trâu cháy tỏi bản gang</li><li>Cá lăng om măng cay</li><li>Củ quả luộc + muối vừng</li><li>Bánh răng bừa</li><li>Xôi trắng ruốc</li></ol></div>
+      <div class="menu"><div class="so">Thực đơn số 13 <span class="moi">Mới</span></div><div class="gia lh">Liên hệ báo giá</div><ol><li>Gà rút xương</li><li>Tôm chiên giòn</li><li>Mực lá hấp Thái</li><li>Ốc hương hấp sả</li><li>Bê xào măng trúc</li><li>Bê tơ nhúng mẻ</li><li>Bánh răng bừa</li><li>Xôi sen dừa</li><li>Hoa quả tráng miệng</li></ol></div>
     </div>
     <div class="btns" style="margin-top:32px"><a class="btn btn-vang" href="tel:0961035678">Gọi đặt cỗ: 096.103.5678</a></div>
+  </div>
+</section>
+
+<section id="quan">
+  <div class="wrap">
+    <div class="eyebrow">Quán bia Phú Cường</div>
+    <h2>Ghé quán, nhâm nhi món quê</h2>
+    <div class="divider"></div>
+    <div class="card quan-card">
+      <img class="ph" src="images/anh/mat-tien-dem.jpg" alt="Mặt tiền quán bia Phú Cường buổi tối" loading="lazy">
+      <div>
+        <span class="tag">Mở cửa 9h – 22h hằng ngày</span>
+        <h3>Bia Phú Cường – Ẩm thực đồng quê</h3>
+        <p>Chỗ ngồi thoải mái cho anh em đi nhậu và cả gia đình. Món đồng quê, cá sông, món lạ chế biến tại chỗ.</p>
+        <ul>
+          <li>Món quê, món lạ theo mùa</li>
+          <li>Cá tươi sống tại bể</li>
+          <li>Nhận đặt bàn nhóm, liên hoan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mq-dau mq-dong">
+      <h3>Thực đơn mùa đông <span class="moi">Mới</span></h3>
+      <p>Lẩu nóng, nướng tại bàn, món nhâm nhi ngày rét. Món nướng tại bàn giá theo ngày, gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để hỏi giá và đặt bàn.</p>
+    </div>
+    <div class="menu-quan">
+      <div class="mq-nhom"><h4>Lẩu cá sông · lẩu đồng</h4><ul>
+        <li><span>Lẩu cá ngạnh sông Mã <em>món tủ của quán</em></span><b>250k</b></li>
+        <li><span>Lẩu ốc măng cay</span><b>200k</b></li>
+        <li><span>Lẩu cá tầm</span><b>250k</b></li>
+        <li><span>Lẩu cá chép om dưa</span><b>300k</b></li>
+        <li><span>Lẩu ếch măng cay</span><b>200–500k</b></li>
+        <li><span>Lẩu tôm bầu</span><b>300–500k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Lẩu bò · gà · heo</h4><ul>
+        <li><span>Dạ dày hầm tiêu</span><b>180k</b></li>
+        <li><span>Chân giò giả cầy</span><b>180k</b></li>
+        <li><span>Lẩu bò nhúng mẻ</span><b>200k</b></li>
+        <li><span>Lẩu đuôi bò</span><b>250–500k</b></li>
+        <li><span>Lẩu sườn bò kim chi</span><b>250–500k</b></li>
+        <li><span>Lẩu gà nấm</span><b>250–500k</b></li>
+        <li><span>Lẩu lòng nấu mẻ</span><b>250–500k</b></li>
+        <li><span>Lẩu thập cẩm</span><b>300–500k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nướng tại bàn · bò, hải sản</h4><ul>
+        <li><span>Lõi vai bò</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Ba chỉ bò cuộn nấm</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Mực</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Tôm</span><b class="hoi">Hỏi quán</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nướng tại bàn · heo</h4><ul>
+        <li><span>Ba chỉ heo</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Nọng heo</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Má đào</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Dải heo</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Nầm heo</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Nõn đuôi dồi hành</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Lòng non</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Dồi sụn</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Dạ dày</span><b class="hoi">Hỏi quán</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Ăn kèm đồ nướng</h4><ul>
+        <li><span>Kim chi</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Đậu bắp</span><b class="hoi">Hỏi quán</b></li>
+        <li><span>Cà tím</span><b class="hoi">Hỏi quán</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Khởi động</h4><ul>
+        <li><span>Đậu lướt ván / chiên giòn</span><b>30k</b></li>
+        <li><span>Trứng gà ngải cứu</span><b>30k</b></li>
+        <li><span>Tóp mỡ cà chua + rau sống</span><b>90k</b></li>
+        <li><span>Đậu tẩm hành</span><b>40k</b></li>
+        <li><span>Khoai tây chiên</span><b>40k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nâng ly · heo</h4><ul>
+        <li><span>Nõn đuôi xào dưa chua</span><b>100k</b></li>
+        <li><span>Dải heo xào dưa chua</span><b>130k</b></li>
+        <li><span>Lòng non xào thơm</span><b>100k</b></li>
+        <li><span>Má đào cháy tỏi bàn gang</span><b>150k</b></li>
+        <li><span>Nạc má nướng muối ớt</span><b>150k</b></li>
+        <li><span>Lòng dồi sụn nướng</span><b>100k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nâng ly · bò</h4><ul>
+        <li><span>Bò xào măng trúc</span><b>150k</b></li>
+        <li><span>Bò cuốn lá cải</span><b>150k</b></li>
+        <li><span>Bò cháy tỏi sốt bàn gang</span><b>150k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nâng ly · gà</h4><ul>
+        <li><span>Gà rang muối</span><b>160k</b></li>
+        <li><span>Gà chiên mắm</span><b>160k</b></li>
+        <li><span>Gà nấu mẻ</span><b>160k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nâng ly · cá sông, ốc, mực</h4><ul>
+        <li><span>Cá ngạnh nướng riềng mẻ</span><b>200k</b></li>
+        <li><span>Cá tầm rang muối</span><b>170k</b></li>
+        <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
+        <li><span>Ốc nhồi hấp sả</span><b>130k</b></li>
+        <li><span>Mực hấp Thái</span><b>250k</b></li>
+        <li><span>Mực xào thập cẩm</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nâng ly · chim câu, ếch</h4><ul>
+        <li><span>Chim câu xào bánh đa</span><b>170k</b></li>
+        <li><span>Chim câu băm xúc bánh đa</span><b>170k</b></li>
+        <li><span>Ếch rang muối</span><b>120k</b></li>
+        <li><span>Ếch xào măng cay</span><b>120k</b></li>
+        <li><span>Ếch om chuối đậu</span><b>180k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Ấm bụng</h4><ul>
+        <li><span>Cơm rang</span><b>60–150k</b></li>
+        <li><span>Mỳ xào</span><b>60–150k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Rau</h4><ul>
+        <li><span>Rau muống luộc / xào</span><b>30k</b></li>
+        <li><span>Rau cải luộc / xào</span><b>30k</b></li>
+        <li><span>Măng trúc luộc / xào</span><b>70k</b></li>
+      </ul></div>
+    </div>
+
+    <div class="mq-dau">
+      <h3>Thực đơn thường ngày</h3>
+      <p>Giá tính theo đĩa, k = nghìn đồng. Giá có thể thay đổi theo mùa. Gọi <a href="tel:0961035678"><b>096.103.5678</b></a> để đặt bàn.</p>
+    </div>
+    <div class="menu-quan">
+      <div class="mq-nhom"><h4>Cá tầm</h4><ul>
+        <li><span>Cá tầm om măng</span><b>250k</b></li>
+        <li><span>Cá tầm rang muối</span><b>170k</b></li>
+        <li><span>Cá tầm chiên vừng</span><b>170k</b></li>
+        <li><span>Cá tầm om chuối đậu</span><b>200k</b></li>
+        <li><span>Cá tầm nướng muối ớt</span><b>170k</b></li>
+        <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cá lăng</h4><ul>
+        <li><span>Cá lăng om măng</span><b>200k</b></li>
+        <li><span>Cá lăng om chuối đậu</span><b>200k</b></li>
+        <li><span>Cá lăng hấp xì dầu</span><b>200k</b></li>
+        <li><span>Cá lăng rang muối</span><b>150k</b></li>
+        <li><span>Cá lăng chiên xù</span><b>150k</b></li>
+        <li><span>Cá lăng nướng muối ớt</span><b>150k</b></li>
+        <li><span>Cá lăng nướng riềng mẻ</span><b>150k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Cá quả</h4><ul>
+        <li><span>Cá quả nướng riềng mẻ</span><b>150k</b></li>
+        <li><span>Cá quả lẩu chua cay</span><b>200k</b></li>
+        <li><span>Cá quả nhúng rau cải</span><b>200k</b></li>
+        <li><span>Cá quả hấp dưa chua</span><b>200k</b></li>
+        <li><span>Cá quả hấp xì dầu</span><b>200k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Ngạnh sông Mã</h4><ul>
+        <li><span>Ngạnh sông Mã om măng</span><b>250k</b></li>
+        <li><span>Ngạnh sông Mã om chuối đậu</span><b>250k</b></li>
+        <li><span>Ngạnh sông Mã lẩu</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Bò - bê</h4><ul>
+        <li><span>Bò - Bê nhúng mẻ</span><b>200k</b></li>
+        <li><span>Bò - Bê xào rau muống</span><b>130k</b></li>
+        <li><span>Bò xào măng trúc</span><b>150k</b></li>
+        <li><span>Bò - Bê cuốn lá cải</span><b>150k</b></li>
+        <li><span>Bê hấp giấy bạc</span><b>150k</b></li>
+        <li><span>Bê tái chanh</span><b>150k</b></li>
+        <li><span>Bò - Bê cháy tiêu xanh</span><b>150k</b></li>
+        <li><span>Bò - Bê xào sả ớt / xào lá lốt</span><b>150k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Chim câu</h4><ul>
+        <li><span>Chim câu xào hành răm</span><b>150k</b></li>
+        <li><span>Chim câu xào lá lốt</span><b>150k</b></li>
+        <li><span>Chim câu quay</span><b>150k</b></li>
+        <li><span>Chim câu băm xúc bánh đa</span><b>170k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Mực ống - mực trứng</h4><ul>
+        <li><span>Mực ống - Mực trứng hấp bia</span><b>200k</b></li>
+        <li><span>Mực ống - Mực trứng nướng mọi</span><b>200k</b></li>
+        <li><span>Mực ống chiên xù</span><b>200k</b></li>
+        <li><span>Mực ống chiên giòn</span><b>200k</b></li>
+        <li><span>Mực ống - Mực trứng nhúng mẻ</span><b>200k</b></li>
+        <li><span>Mực xào thập cẩm</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Tôm</h4><ul>
+        <li><span>Tôm hấp bia</span><b>180k</b></li>
+        <li><span>Tôm nướng mọi</span><b>180k</b></li>
+        <li><span>Tôm xóc muối</span><b>180k</b></li>
+        <li><span>Tôm chiên hoàng bào</span><b>180k</b></li>
+        <li><span>Tôm rảo cuốn cải</span><b>100k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Gà</h4><ul>
+        <li><span>Gà rang muối</span><b>160k</b></li>
+        <li><span>Gà chiên mắm</span><b>160k</b></li>
+        <li><span>Gà hấp lá chanh</span><b>200k</b></li>
+        <li><span>Gà rang sả ớt</span><b>160k</b></li>
+        <li><span>Gà nấu xáo / nấu mẻ</span><b>160k</b></li>
+        <li><span>Gà gỏi gà xé phay</span><b>160k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Vịt</h4><ul>
+        <li><span>Vịt om sấu</span><b>160k</b></li>
+        <li><span>Vịt om măng cay</span><b>160k</b></li>
+        <li><span>Vịt nấu giả cầy / nấu mẻ</span><b>160k</b></li>
+        <li><span>Vịt hấp sả / hấp riềng mẻ</span><b>250k</b></li>
+        <li><span>Vịt rang muối / rang riềng</span><b>160k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Ếch</h4><ul>
+        <li><span>Ếch rang muối</span><b>120k</b></li>
+        <li><span>Ếch chiên mắm</span><b>140k</b></li>
+        <li><span>Ếch xào cà</span><b>140k</b></li>
+        <li><span>Ếch xào măng cay</span><b>120k</b></li>
+        <li><span>Ếch om chuối đậu / om cà</span><b>180k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Lươn</h4><ul>
+        <li><span>Lươn xào sả ớt</span><b>150k</b></li>
+        <li><span>Lươn xào hoa chuối</span><b>150k</b></li>
+        <li><span>Lươn om chuối đậu</span><b>250k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nhậu lai rai</h4><ul>
+        <li><span>Ve sầu xào lá chanh</span><b>150k</b></li>
+        <li><span>Dế trứng rang sả ớt</span><b>90k</b></li>
+        <li><span>Chân gà chiên mắm</span><b>90k</b></li>
+        <li><span>Lòng xào dưa chua</span><b>110k</b></li>
+        <li><span>Má đào cháy tỏi</span><b>150k</b></li>
+        <li><span>Dắt xúc bánh đa</span><b>80k</b></li>
+        <li><span>Lòng dồi sụn nướng</span><b>100k</b></li>
+        <li><span>Tai heo bóp thính</span><b>80k</b></li>
+        <li><span>Lưỡi heo chấm mắm chua</span><b>150k</b></li>
+        <li><span>Cá bống lá lốt</span><b>100k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Quay - nướng</h4><ul>
+        <li><span>Má heo nổ bì</span><b>150k</b></li>
+        <li><span>Nạc má nướng muối ớt</span><b>150k</b></li>
+        <li><span>Cá lăng nướng riềng mẻ</span><b>150k</b></li>
+        <li><span>Cá tầm nướng riềng mẻ</span><b>170k</b></li>
+        <li><span>Tôm càng trứng nướng</span><b>120k</b></li>
+        <li><span>Dải lợn nướng muối ớt</span><b>150k</b></li>
+        <li><span>Chim sẻ nướng lá chanh</span><b>150k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Lợn mán</h4><ul>
+        <li><span>Lợn mán hấp</span><b>Theo cân</b></li>
+        <li><span>Lợn mán xào lăn</span><b>Theo cân</b></li>
+        <li><span>Lợn mán rang muối</span><b>Theo cân</b></li>
+        <li><span>Lợn mán nhúng mẻ</span><b>Theo cân</b></li>
+        <li><span>Lợn mán bóp tái chanh</span><b>Theo cân</b></li>
+        <li><span>Lợn mán nướng riềng mẻ</span><b>Theo cân</b></li>
+        <li><span>Lợn mán nấu giả cầy</span><b>Theo cân</b></li>
+        <li><span>Lợn mán canh khoai</span><b>Theo cân</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Khai vị</h4><ul>
+        <li><span>Ngô chiên</span><b>30k</b></li>
+        <li><span>Nem nướng</span><b>80k</b></li>
+        <li><span>Nem tái chanh</span><b>80k</b></li>
+        <li><span>Ruốc mướp đắng</span><b>70k</b></li>
+        <li><span>Đậu tẩm hành</span><b>40k</b></li>
+        <li><span>Đậu lướt ván / Chiên giòn</span><b>30k</b></li>
+        <li><span>Tóp mỡ dưa chua</span><b>70k</b></li>
+        <li><span>Trứng gà lá mơ / Ngải cứu</span><b>30k</b></li>
+        <li><span>Mực khô nướng / Chiên mắm</span><b>160k</b></li>
+      </ul></div>
+      <div class="mq-nhom"><h4>Nộm - rau</h4><ul>
+        <li><span>Nộm bò hoa chuối</span><b>80k</b></li>
+        <li><span>Nộm sứa</span><b>100k</b></li>
+        <li><span>Nộm tai heo</span><b>90k</b></li>
+        <li><span>Rau lang luộc / Xào</span><b>30k</b></li>
+        <li><span>Rau muống luộc / Xào</span><b>30k</b></li>
+        <li><span>Rau cải luộc / Xào</span><b>30k</b></li>
+        <li><span>Măng trúc luộc / Xào</span><b>70k</b></li>
+        <li><span>Mướp đắng xào trứng</span><b>45k</b></li>
+        <li><span>Rau sống tóp mỡ cà chua</span><b>90k</b></li>
+      </ul></div>
+    </div>
   </div>
 </section>
 
@@ -261,24 +513,24 @@
     <h2>Món thật, cỗ thật</h2>
     <div class="divider"></div>
     <div class="gallery">
-      <figure><img src="images/anh/mam-hai-san.jpg" alt="Mâm hải sản tươi sống" loading="lazy"><figcaption>Mâm hải sản tươi sống</figcaption></figure>
+      <figure><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" loading="lazy"><figcaption>Mâm cỗ Phú Cường</figcaption></figure>
+      <figure><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" loading="lazy"><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
+      <figure><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" loading="lazy"><figcaption>Cỗ chở tận nhà</figcaption></figure>
+      <figure><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" loading="lazy"><figcaption>Tiệc cưới lưu động</figcaption></figure>
+      <figure><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" loading="lazy"><figcaption>Đội bếp Phú Cường</figcaption></figure>
       <figure><img src="images/anh/goi-tom.jpg" alt="Gỏi tôm tỉa hoa" loading="lazy"><figcaption>Gỏi tôm tỉa hoa</figcaption></figure>
+      <figure><img src="images/anh/mam-hai-san.jpg" alt="Mâm hải sản tươi sống" loading="lazy"><figcaption>Mâm hải sản tươi sống</figcaption></figure>
       <figure><img src="images/anh/mam-la-chuoi.jpg" alt="Mâm nhắm đồng quê lá chuối" loading="lazy"><figcaption>Mâm nhắm đồng quê lá chuối</figcaption></figure>
       <figure><img src="images/anh/lau-dong-que.jpg" alt="Lẩu đồng quê" loading="lazy"><figcaption>Lẩu đồng quê</figcaption></figure>
-      <figure><img src="images/anh/nom-ga.jpg" alt="Nộm trộn rau thơm" loading="lazy"><figcaption>Nộm trộn rau thơm</figcaption></figure>
+      <figure><img src="images/anh/nom-ga.jpg" alt="Dê tái chanh" loading="lazy"><figcaption>Dê tái chanh</figcaption></figure>
       <figure><img src="images/anh/dau-bep-goi-ca.jpg" alt="Đầu bếp bày gỏi cá" loading="lazy"><figcaption>Đầu bếp bày gỏi cá</figcaption></figure>
-      <figure><img src="images/anh/xe-cho-co.jpg" alt="Cỗ chở tận nhà" loading="lazy"><figcaption>Cỗ chở tận nhà</figcaption></figure>
       <figure><img src="images/anh/mat-tien-dem.jpg" alt="Quán Phú Cường buổi tối" loading="lazy"><figcaption>Quán Phú Cường buổi tối</figcaption></figure>
       <figure><img src="images/anh/tom-chien-hoang-bao.jpg" alt="Tôm chiên hoàng bào" loading="lazy"><figcaption>Tôm chiên hoàng bào</figcaption></figure>
       <figure><img src="images/anh/oc-huong-trang-tri.jpg" alt="Ốc hương, tỉa hoa trang trí" loading="lazy"><figcaption>Ốc hương, tỉa hoa trang trí</figcaption></figure>
-      <figure><img src="images/anh/mam-co.jpg" alt="Mâm cỗ Phú Cường" loading="lazy"><figcaption>Mâm cỗ Phú Cường</figcaption></figure>
-      <figure><img src="images/anh/ban-co.jpg" alt="Bàn cỗ bày sẵn trước giờ khách vào" loading="lazy"><figcaption>Bàn cỗ bày sẵn trước giờ khách vào</figcaption></figure>
       <figure><img src="images/anh/oc-huong-hap-sa.jpg" alt="Ốc hương hấp sả" loading="lazy"><figcaption>Ốc hương hấp sả</figcaption></figure>
       <figure><img src="images/anh/nuong-than-hoa.jpg" alt="Nướng than hoa tại chỗ" loading="lazy"><figcaption>Nướng than hoa tại chỗ</figcaption></figure>
-      <figure><img src="images/anh/mon-dong-que.jpg" alt="Món đồng quê tại quán" loading="lazy"><figcaption>Món đồng quê tại quán</figcaption></figure>
-      <figure><img src="images/anh/mon-nhau-2.jpg" alt="Món trộn rau rừng" loading="lazy"><figcaption>Món trộn rau rừng</figcaption></figure>
-      <figure><img src="images/anh/tiec-cuoi-luu-dong.jpg" alt="Tiệc cưới lưu động" loading="lazy"><figcaption>Tiệc cưới lưu động</figcaption></figure>
-      <figure><img src="images/anh/doi-bep.jpg" alt="Đội bếp Phú Cường" loading="lazy"><figcaption>Đội bếp Phú Cường</figcaption></figure>
+      <figure><img src="images/anh/mon-dong-que.jpg" alt="Chim câu xào bánh đa" loading="lazy"><figcaption>Chim câu xào bánh đa</figcaption></figure>
+      <figure><img src="images/anh/mon-nhau-2.jpg" alt="Mèo bóp nộm" loading="lazy"><figcaption>Mèo bóp nộm</figcaption></figure>
     </div>
   </div>
 </section>
@@ -286,7 +538,7 @@
 <section id="lien-he">
   <div class="wrap">
     <div class="eyebrow">Liên hệ</div>
-    <h2>Ghé quán hoặc gọi đặt cỗ</h2>
+    <h2>Gọi đặt cỗ hoặc ghé quán</h2>
     <div class="divider"></div>
     <div class="contact">
       <div class="info">
@@ -298,7 +550,7 @@
           <a href="tel:0947204542">0947.204.542</a>
         </div>
         <p style="margin-top:18px"><b>Theo dõi</b><br>
-          Facebook: <a href="https://www.facebook.com/gadongtao189" target="_blank" rel="noopener">Bia Phú Cường – Ẩm Thực Đồng Quê</a> · <a href="https://www.facebook.com/ong31519" target="_blank" rel="noopener">Dịch vụ nấu cỗ Phú Cường</a><br>
+          Facebook: <a href="https://www.facebook.com/ong31519" target="_blank" rel="noopener">Nấu Cỗ Phú Cường - Nhà Hàng Đồng Quê</a> · <a href="https://www.facebook.com/gadongtao189" target="_blank" rel="noopener">Bia Phú Cường – Ẩm Thực Đồng Quê</a><br>
           TikTok: <a href="https://www.tiktok.com/@biaphucuong" target="_blank" rel="noopener">@biaphucuong</a>
         </p>
         <div class="btns" style="justify-content:flex-start;margin-top:8px">
@@ -322,7 +574,7 @@
 </footer>
 
 <div class="callbar">
-  <a href="tel:0961035678">📞 Gọi ngay</a>
+  <a href="tel:0961035678">📞 Gọi đặt cỗ</a>
   <a href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
 </div>
 
