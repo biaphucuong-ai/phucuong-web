@@ -126,6 +126,14 @@
   #thuc-don{background:#fff}
   .gia-mam{margin-bottom:10px;color:var(--do);font-weight:600;font-size:clamp(1.05rem,4.6vw,1.4rem);text-wrap:balance}
   .gia-mam b{font-weight:700;white-space:nowrap}
+  .nhan-co{margin-top:20px;border-top:1px solid var(--ke)}
+  .nhan-co div{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--ke)}
+  .nhan-co dt{width:98px;flex:none;font-weight:600;color:var(--xanh)}
+  .nhan-co dd{text-wrap:pretty}
+  @media(min-width:760px){
+    .nhan-co{display:grid;grid-template-columns:1fr 1fr 1.6fr 2.2fr;gap:0 28px;border-bottom:1px solid var(--ke)}
+    .nhan-co div{display:block;padding:14px 0;border:0}
+  }
   .loc{margin:24px 0 18px}
   .loc p:first-child{font-weight:600;color:var(--xanh);margin-bottom:10px}
   .loc-nut{display:flex;flex-wrap:wrap;gap:8px}
@@ -393,6 +401,12 @@
     <h2>13 thực đơn cỗ mẫu</h2>
     <p class="gia-mam">Từ <b>1.100.000đ</b> đến <b>1.300.000đ</b> một mâm</p>
     <p class="lead">Giá tùy thực đơn và số lượng. Gia chủ có thể đổi món theo ý, Phú Cường báo lại giá sau khi đổi.</p>
+    <dl class="nhan-co">
+      <div><dt>Số mâm</dt><dd>Nhận từ 3 mâm</dd></div>
+      <div><dt>Đặt trước</dt><dd>3 ngày</dd></div>
+      <div><dt>Nơi phục vụ</dt><dd>Toàn tỉnh Thanh Hóa, ở xa anh chị gọi hỏi trước</dd></div>
+      <div><dt>Trọn gói</dt><dd>Giá mâm đã gồm bát đĩa, bưng bê, dọn rửa. Bàn ghế báo giá riêng</dd></div>
+    </dl>
     <div class="loc" hidden>
       <p id="loc-ten">Gia chủ muốn mâm có món nào?</p>
       <div class="loc-nut" role="group" aria-labelledby="loc-ten">
