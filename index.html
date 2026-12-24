@@ -165,6 +165,17 @@
   .callbar a{padding:16px 8px;text-align:center;text-decoration:none;font-weight:700;color:var(--nga)}
   .callbar a:first-child{background:var(--do)}
   @media(min-width:761px){.callbar{display:none} body{padding-bottom:0}}
+
+  /* nut bat tat nhac */
+  .nut-nhac{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 16px;border-radius:24px;border:1.5px solid var(--vang);background:var(--xanh);color:var(--vang);font:600 .92rem 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  .nut-nhac svg{width:22px;height:22px;flex:none}
+  .nut-nhac.gon{padding:0}
+  .nut-nhac.gon .chu{display:none}
+  .nut-nhac .gach{display:none}
+  .nut-nhac.dang-phat{background:var(--vang);color:var(--xanh)}
+  .nut-nhac.dang-phat .gach{display:inline}
+  @media(min-width:761px){.nut-nhac{right:22px;bottom:22px}}
+  @media(max-width:760px){footer{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -580,6 +591,12 @@
   <a href="https://zalo.me/0961035678" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
 </div>
 
+<button class="nut-nhac" type="button" aria-label="Bật nhạc">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="gach" d="M3 3l18 18"/></svg>
+  <span class="chu">Bật nhạc</span>
+</button>
+<audio id="nhac-nen" src="am-thanh/nhac-dam-cuoi-que.mp3" preload="none" loop></audio>
+
 <script>
 (function(){
   var h=document.querySelector('header'),b=h.querySelector('.menu-btn');
@@ -592,6 +609,32 @@
   h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',dong);});
   document.addEventListener('click',function(e){if(!h.contains(e.target))dong();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')dong();});
+})();
+
+/* Nhạc nền: chỉ tải và phát khi khách bấm nút */
+(function(){
+  var n=document.getElementById('nhac-nen'),b=document.querySelector('.nut-nhac'),chu=b.querySelector('.chu'),muonNghe=false;
+  n.volume=.6;
+  function ve(){
+    b.classList.toggle('dang-phat',muonNghe);
+    chu.textContent=muonNghe?'Tắt nhạc':'Bật nhạc';
+    b.setAttribute('aria-label',chu.textContent);
+  }
+  function phat(){
+    var p=n.play();
+    if(p)p.catch(function(e){if(e.name!=='AbortError'){muonNghe=false;ve();}});
+  }
+  b.addEventListener('click',function(){
+    muonNghe=!muonNghe;ve();
+    if(muonNghe)phat();else n.pause();
+  });
+  /* Khách chuyển sang gọi điện, Zalo thì nhạc tạm dừng, quay lại thì phát tiếp */
+  document.addEventListener('visibilitychange',function(){
+    if(!muonNghe)return;
+    if(document.hidden)n.pause();else phat();
+  });
+  function thuGon(){b.classList.toggle('gon',window.scrollY>200);}
+  window.addEventListener('scroll',thuGon,{passive:true});thuGon();
 })();
 </script>
 </body>
