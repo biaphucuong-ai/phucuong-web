@@ -164,6 +164,30 @@
   .td-mam .btn{flex:1;padding:10px 12px}
   .td-mam .btn-vien{color:var(--xanh)}
 
+  /* khuyến mãi: chỉ hiện khi có chương trình đang chạy, khai báo trong khuyen-mai.js */
+  .km-thanh{background:var(--do);color:#fff}
+  .km-thanh:empty,.km:empty{display:none}
+  .km-thanh summary,.km-mot{display:flex;align-items:center;gap:12px;min-height:48px;padding-top:8px;padding-bottom:8px;font-weight:600;line-height:1.35;text-decoration:none;cursor:pointer;list-style:none}
+  .km-thanh summary::-webkit-details-marker,.km-ct summary::-webkit-details-marker{display:none}
+  .km-thanh summary::after,.km-mot::after,.km-ct summary::after{content:"";width:9px;height:9px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 5px 4px auto}
+  .km-mot::after{transform:rotate(-45deg);margin-bottom:0}
+  .km-thanh [open] summary::after,.km-ct[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+  .km-ten{min-width:0;padding-top:4px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .km-thanh ul{list-style:none;padding-bottom:8px}
+  .km-thanh li a{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.28);text-decoration:none;font-weight:600;line-height:1.35}
+  .km-thanh small{display:block;font-size:.86rem;font-weight:400}
+  .km{margin-top:22px;max-width:760px;display:grid;gap:10px}
+  .km-ct{border:1.5px solid var(--vang);border-radius:8px;background:var(--nga);padding:0 18px;scroll-margin-top:84px}
+  #thuc-don-quan .km-ct{background:#fff}
+  .km-ct summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;color:var(--vangdam)}
+  .km-ct summary>span{min-width:0;overflow-wrap:anywhere}
+  .km-ct summary b{display:block;font:700 1.6rem/1.15 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;color:var(--do)}
+  .km-ct summary small{display:block;margin-top:3px;font-size:.92rem;font-weight:600}
+  .km-ct p{padding:4px 0;overflow-wrap:anywhere}
+  .km-ct .btns{margin:12px 0 18px}
+  .km-ct .btn{flex:1;padding:10px 12px}
+  .km-ct .btn-vien{color:var(--xanh)}
+
   /* quán bia */
   .quan{background:var(--xanh);color:var(--nga);padding:0;display:grid}
   .quan h2{color:var(--nga)}
@@ -286,6 +310,7 @@
     .hero h1{font-size:clamp(3.4rem,5.2vw,5rem);margin:4px 0 16px}
     .script{font-size:2.6rem}
     .hero p{font-size:1.1rem}
+    .co-km .hero{height:min(620px,calc(100vh - 238px))}
     .goi-hero{display:flex;margin-top:28px}
     .goi-hero .btn{padding:10px 18px}
     .loi-di{padding:22px 0}
@@ -345,6 +370,83 @@
   </div>
 </header>
 
+<div class="km-thanh" role="region" aria-label="Chương trình ưu đãi"></div>
+<script src="khuyen-mai.js"></script>
+<script>
+/* Khuyến mãi: hiện đúng ngày theo giờ Việt Nam, hết hạn tự ẩn */
+var veKhuyenMai=(function(){
+  var cu={};
+  function the(ten,chu,lop){var e=document.createElement(ten);if(chu)e.textContent=chu;if(lop)e.className=lop;return e;}
+  /* 0h ngày ghi trên chương trình, giờ Việt Nam. Ngày viết sai trả về NaN nên chương trình không hiện */
+  function ngay(s){
+    var m=/^\s*(\d{1,2})\/(\d{1,2})\/(\d{4})\s*$/.exec(s);if(!m)return NaN;
+    var d=new Date(Date.UTC(+m[3],m[2]-1,+m[1]));
+    return d.getUTCDate()===+m[1]&&d.getUTCMonth()===m[2]-1?d.getTime()-7*36e5:NaN;
+  }
+  function dangChay(){
+    var gio=Date.now();
+    return (Array.isArray(window.KHUYEN_MAI)?KHUYEN_MAI:[]).filter(function(c){
+      return c&&c.ten&&/^(quan|co|ca-hai)$/.test(c.apDung)&&gio>=ngay(c.tu)&&gio<ngay(c.den)+864e5;
+    });
+  }
+  function hop(c,phan){return c.apDung===phan||c.apDung==='ca-hai';}
+  function han(c){return c.tu.trim()===c.den.trim()?'Chỉ trong ngày '+c.den.trim():'Đến hết ngày '+c.den.trim();}
+  function nutBam(c,phan){
+    var h=the('div','','btns'),a;
+    if(c.nut!=='zalo'){a=the('a',phan==='co'?'Gọi đặt cỗ':'Gọi đặt bàn','btn btn-do');a.href='tel:0961035678';h.appendChild(a);}
+    if(c.nut!=='goi'){a=the('a','Nhắn Zalo','btn btn-vien');a.href='https://zalo.me/0961035678';a.target='_blank';a.rel='noopener';h.appendChild(a);}
+    return h;
+  }
+  function khoi(c,phan,mo){
+    var d=the('details','','km-ct'),s=the('summary'),t=the('span');
+    d.id='km-'+phan+'-'+KHUYEN_MAI.indexOf(c);d.open=mo;
+    t.appendChild(the('b',c.ten));t.appendChild(the('small',han(c)));s.appendChild(t);d.appendChild(s);
+    [].concat(c.noiDung||[]).forEach(function(x){d.appendChild(the('p',x));});
+    d.appendChild(nutBam(c,phan));
+    return d;
+  }
+  function link(c){
+    var a=the('a');a.href='#km-'+(c.apDung==='quan'?'quan':'co')+'-'+KHUYEN_MAI.indexOf(c);
+    a.addEventListener('click',function(){
+      var d=document.querySelector(a.hash),x=a.closest('details');
+      if(d)d.open=true;
+      if(x)x.open=false;
+    });
+    return a;
+  }
+  function thanh(o,ds){
+    var a,d,ul;
+    if(ds.length===1){
+      a=link(ds[0]);a.className='wrap km-mot';a.appendChild(the('span','Ưu đãi: '+ds[0].ten,'km-ten'));o.appendChild(a);
+    }else if(ds.length){
+      d=the('details','','wrap');d.appendChild(the('summary',ds.length+' chương trình ưu đãi đang chạy'));ul=the('ul');
+      ds.forEach(function(c){
+        var li=the('li'),a=link(c);a.textContent=c.ten;
+        a.appendChild(the('small',{quan:'Quán bia',co:'Nấu cỗ','ca-hai':'Nấu cỗ và quán bia'}[c.apDung]+' · '+han(c)));
+        li.appendChild(a);ul.appendChild(li);
+      });
+      d.appendChild(ul);o.appendChild(d);
+    }
+  }
+  function ve(){
+    var ds=dangChay(),dau=ds.map(function(c){return KHUYEN_MAI.indexOf(c);}).join();
+    document.body.classList.toggle('co-km',ds.length>0);
+    [['.km-thanh',function(o){thanh(o,ds);}]].concat(['co','quan'].map(function(phan){
+      return ['.km-'+phan,function(o){ds.filter(function(c){return hop(c,phan);}).forEach(function(c,i){o.appendChild(khoi(c,phan,i===0));});}];
+    })).forEach(function(x){
+      var o=document.querySelector(x[0]);
+      if(!o||cu[x[0]]===dau)return;
+      cu[x[0]]=dau;o.textContent='';x[1](o);
+    });
+  }
+  ve();
+  /* khách để trang mở qua nửa đêm thì vẫn đổi đúng ngày */
+  setInterval(ve,6e4);
+  document.addEventListener('visibilitychange',ve);
+  return ve;
+})();
+</script>
+
 <section class="hero" id="top">
   <div class="hero-anh"><img src="images/net/tom-chien-hoang-bao-800.webp" srcset="images/net/tom-chien-hoang-bao-480.webp 480w, images/net/tom-chien-hoang-bao-800.webp 800w, images/net/tom-chien-hoang-bao-1200.webp 1200w, images/net/tom-chien-hoang-bao-1680.webp 1680w" sizes="(min-width:1020px) 50vw, 67vw" alt="Tôm chiên hoàng bào" width="2400" height="2400" fetchpriority="high"><img src="images/net/oc-huong-trang-tri-800.webp" srcset="images/net/oc-huong-trang-tri-480.webp 480w, images/net/oc-huong-trang-tri-800.webp 800w, images/net/oc-huong-trang-tri-1200.webp 1200w, images/net/oc-huong-trang-tri-1680.webp 1680w" sizes="(min-width:1020px) 19vw, 33vw" alt="Ốc hương, tỉa hoa trang trí" width="2800" height="2800" ><img src="images/net/mam-co-840.webp" srcset="images/net/mam-co-480.webp 480w, images/net/mam-co-840.webp 840w" sizes="(min-width:1020px) 19vw, 33vw" alt="Mâm cỗ Phú Cường" width="840" height="1000" ></div>
   <div class="hero-chu">
@@ -401,6 +503,7 @@
     <h2>13 thực đơn cỗ mẫu</h2>
     <p class="gia-mam">Từ <b>1.100.000đ</b> đến <b>1.300.000đ</b> một mâm</p>
     <p class="lead">Giá tùy thực đơn và số lượng. Gia chủ có thể đổi món theo ý, Phú Cường báo lại giá sau khi đổi.</p>
+    <div class="km km-co"></div>
     <dl class="nhan-co">
       <div><dt>Số mâm</dt><dd>Nhận từ 3 mâm</dd></div>
       <div><dt>Đặt trước</dt><dd>3 ngày</dd></div>
@@ -577,6 +680,7 @@
   <div class="wrap">
     <h2>Thực đơn quán bia</h2>
     <p class="lead">Giá tính bằng nghìn đồng: 150k là 150.000 đồng. Giá có thể thay đổi theo mùa.</p>
+    <div class="km km-quan"></div>
     <form class="tim" id="tim-mon" role="search" hidden>
       <label for="o-tim">Tìm món</label>
       <div class="tim-o"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5" stroke-linecap="round"/></svg><input id="o-tim" type="search" placeholder="Ví dụ: ca lang, oc huong" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="tim-xoa" hidden>Xóa</button></div>
@@ -926,6 +1030,8 @@
 <audio id="nhac-nen" src="am-thanh/nhac-dam-cuoi-que.mp3" preload="none" loop></audio>
 
 <script>
+veKhuyenMai();
+
 (function(){
   var h=document.querySelector('header'),b=h.querySelector('.menu-btn');
   function dong(){h.classList.remove('mo');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Mở menu');}
